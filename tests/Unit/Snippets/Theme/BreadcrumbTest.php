@@ -66,7 +66,8 @@ class BreadcrumbTest extends TestCase {
 			->with( 'Home', 'Breadcrumb', THEMENAME )
 			->andReturn( 'Home' );
 
-		Functions\expect( 'get_site_url' )
+		Functions\expect( 'home_url' )
+			->with( '/' )
 			->once()
 			->andReturn( 'https://example.com' );
 

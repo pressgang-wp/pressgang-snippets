@@ -107,12 +107,13 @@ class Breadcrumb implements SnippetInterface {
 	}
 
 	/**
-	 * Appends the "Home" breadcrumb linking to the site root.
+	 * Appends the "Home" breadcrumb linking to the front of the site: home_url(),
+	 * not site_url(), which points at WordPress itself when it has its own directory.
 	 *
 	 * @return void
 	 */
 	protected function append_home_link(): void {
-		$this->append_link( \_x( "Home", 'Breadcrumb', THEMENAME ), 'breadcrumb--home', \get_site_url() );
+		$this->append_link( \_x( "Home", 'Breadcrumb', THEMENAME ), 'breadcrumb--home', \home_url( '/' ) );
 	}
 
 	/**
