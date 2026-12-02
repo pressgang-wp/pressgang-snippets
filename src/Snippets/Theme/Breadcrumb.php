@@ -34,13 +34,24 @@ class Breadcrumb implements SnippetInterface {
 	protected bool $home = true;
 
 	/**
+	 * Landing page paths standing in for post type archives, keyed by post type.
+	 *
+	 * @var array<string, string>
+	 */
+	protected array $post_type_pages = [];
+
+	/**
 	 * Registers the breadcrumb() function with the Timber/Twig environment.
 	 *
 	 * @param array<string, mixed> $args Optional configuration:
 	 *     - home (bool, default true): start the trail with a "Home" link.
+	 *     - post_type_pages (array<string, string>): page paths, keyed by post
+	 *       type, that stand in for the archive link, with their ancestors
+	 *       (e.g. [ 'person' => 'about/people' ]).
 	 */
 	public function __construct( array $args ) {
-		$this->home = (bool) ( $args['home'] ?? true );
+		$this->home            = (bool) ( $args['home'] ?? true );
+		$this->post_type_pages = $args['post_type_pages'] ?? [];
 		\add_filter( 'timber/twig', [ $this, 'add_to_twig' ] );
 	}
 
@@ -328,13 +339,24 @@ class Breadcrumb implements SnippetInterface {
 
 	/**
 	 * Adds the post-type archive link as a breadcrumb entry, using the
-	 * archive page title as the label.
+	 * archive page title as the label. A landing page configured in
+	 * post_type_pages replaces it, preceded by its ancestors.
 	 *
 	 * @param string $post_type The post type slug.
 	 *
 	 * @return void
 	 */
 	protected function add_archive_link( string $post_type ): void {
+		$path = $this->post_type_pages[ $post_type ] ?? null;
+		$page = $path ? \get_page_by_path( $path ) : null;
+
+		if ( $page ) {
+			$this->add_parent_links( $page );
+			$this->append_link( \get_the_title( $page ), "breadcrumb-{$post_type}", \get_permalink( $page ) );
+
+			return;
+		}
+
 		$post_type_object  = \get_post_type_object( $post_type );
 		$post_type_archive = \apply_filters( 'breadcrumb_archive_link', \get_post_type_archive_link( $post_type ), $post_type_object );
 

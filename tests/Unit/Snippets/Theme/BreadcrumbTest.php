@@ -142,4 +142,44 @@ class BreadcrumbTest extends TestCase {
 		$this->assertCount( 1, $snippet->breadcrumbs );
 		$this->assertSame( 'About Us', $snippet->breadcrumbs[0]['title'] );
 	}
+
+	/**
+	 * @return void
+	 */
+	public function test_post_type_page_replaces_archive_link_with_its_ancestors(): void {
+		$snippet = new Breadcrumb( [ 'post_type_pages' => [ 'person' => 'about/people' ] ] );
+
+		$about              = \Mockery::mock( '\WP_Post' );
+		$about->ID          = 1;
+		$about->post_parent = 0;
+
+		$people              = \Mockery::mock( '\WP_Post' );
+		$people->ID          = 2;
+		$people->post_parent = 1;
+
+		$person              = \Mockery::mock( '\WP_Post' );
+		$person->post_parent = 0;
+		$GLOBALS['post']     = $person;
+
+		Functions\expect( 'get_post_type' )->once()->andReturn( 'person' );
+		Functions\expect( 'get_page_by_path' )->once()->with( 'about/people' )->andReturn( $people );
+		Functions\expect( 'get_post_type_archive_link' )->never();
+		Functions\expect( 'get_post_ancestors' )->once()->with( 2 )->andReturn( [ 1 ] );
+		Functions\when( 'get_the_title' )->alias( fn ( $post = null ) => match ( $post ) {
+			1 => 'About',
+			$people => 'People',
+			default => 'Jane Doe',
+		} );
+		Functions\when( 'get_permalink' )->alias( fn ( $post ) => $post === 1 ? '/about/' : '/about/people/' );
+		Functions\expect( 'get_the_category' )->once()->andReturn( [] );
+		Functions\expect( 'taxonomy_exists' )->andReturn( false );
+
+		$method = new \ReflectionMethod( $snippet, 'handle_single' );
+		$method->invoke( $snippet );
+
+		$this->assertSame(
+			[ [ 'About', '/about/' ], [ 'People', '/about/people/' ], [ 'Jane Doe', null ] ],
+			array_map( fn ( $crumb ) => [ $crumb['title'], $crumb['url'] ], $snippet->breadcrumbs )
+		);
+	}
 }
