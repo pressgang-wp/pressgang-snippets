@@ -112,7 +112,7 @@ return [
 | `Theme\\ImageSizes` | Configure, add, and disable WordPress image sizes |
 | `Theme\\BigImageScaling` | Set the threshold for WordPress big image scaling |
 | `Theme\\Logo` | Logo image Customizer control |
-| `Content\\AllowSvgUploads` | Allow SVG files in the media library |
+| `Content\\AllowSvgUploads` | Allow SVG files in the media library, sanitised on upload (requires `enshrined/svg-sanitize`) |
 | `Theme\\RemoveGalleryStyle` | Suppress the default gallery inline CSS (for themes without html5 gallery support) |
 | `Theme\\LogoSvg` | SVG logo support via Customizer |
 | `Theme\\EditorStyles` | Add editor stylesheet support |
