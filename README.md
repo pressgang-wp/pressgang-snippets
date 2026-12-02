@@ -101,7 +101,7 @@ return [
 | `Seo\\RobotsTxt` | Deploy-managed virtual `robots.txt` renderer with generic WordPress defaults; theme config can override allow/disallow/sitemap rules |
 | `Seo\\Title` | SEO-friendly `<title>` tag management |
 | `Seo\\Sitemap` | XML sitemap generation with support for CPTs, taxonomies, and WPML |
-| `Theme\\Breadcrumb` | Breadcrumb navigation — registers a `{{ breadcrumb() }}` Twig function |
+| `Theme\\Breadcrumb` | Breadcrumb navigation — registers a `{{ breadcrumb() }}` Twig function. `home` (default `true`) starts the trail with a Home link |
 | `Google\\Webmaster` | Google Search Console verification meta tag |
 | `Facebook\\Verify` | Facebook domain verification meta tag |
 

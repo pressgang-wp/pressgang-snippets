@@ -27,11 +27,20 @@ class Breadcrumb implements SnippetInterface {
 	public array $breadcrumbs = [];
 
 	/**
+	 * Whether the trail starts with a "Home" link.
+	 *
+	 * @var bool
+	 */
+	protected bool $home = true;
+
+	/**
 	 * Registers the breadcrumb() function with the Timber/Twig environment.
 	 *
-	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
+	 * @param array<string, mixed> $args Optional configuration:
+	 *     - home (bool, default true): start the trail with a "Home" link.
 	 */
 	public function __construct( array $args ) {
+		$this->home = (bool) ( $args['home'] ?? true );
 		\add_filter( 'timber/twig', [ $this, 'add_to_twig' ] );
 	}
 
@@ -73,7 +82,9 @@ class Breadcrumb implements SnippetInterface {
 			return;
 		}
 
-		$this->append_home_link();
+		if ( $this->home ) {
+			$this->append_home_link();
+		}
 
 		if ( \is_category() ) {
 			$this->handle_category();

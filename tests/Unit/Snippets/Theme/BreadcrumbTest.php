@@ -106,4 +106,40 @@ class BreadcrumbTest extends TestCase {
 		$this->assertSame( 'About Us', $snippet->breadcrumbs[1]['title'] );
 		$this->assertNull( $snippet->breadcrumbs[1]['url'] );
 	}
+
+	/**
+	 * @return void
+	 */
+	public function test_generate_links_omits_home_when_disabled(): void {
+		$snippet = new Breadcrumb( [ 'home' => false ] );
+
+		Functions\expect( 'is_front_page' )->once()->andReturn( false );
+		Functions\expect( '_x' )->never();
+		Functions\expect( 'home_url' )->never();
+
+		Functions\expect( 'is_category' )->once()->andReturn( false );
+		Functions\expect( 'is_tag' )->once()->andReturn( false );
+		Functions\expect( 'is_tax' )->once()->andReturn( false );
+		Functions\expect( 'is_archive' )->once()->andReturn( false );
+		Functions\expect( 'is_single' )->once()->andReturn( false );
+		Functions\expect( 'is_page' )->once()->andReturn( true );
+
+		$post              = \Mockery::mock( '\WP_Post' );
+		$post->post_parent = 0;
+		$GLOBALS['post']   = $post;
+
+		Functions\expect( 'get_the_title' )
+			->once()
+			->andReturn( 'About Us' );
+
+		Functions\expect( 'get_query_var' )
+			->once()
+			->with( 'paged' )
+			->andReturn( 0 );
+
+		$snippet->generate_links();
+
+		$this->assertCount( 1, $snippet->breadcrumbs );
+		$this->assertSame( 'About Us', $snippet->breadcrumbs[0]['title'] );
+	}
 }
