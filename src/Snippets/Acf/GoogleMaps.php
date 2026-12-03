@@ -3,6 +3,8 @@
 
 namespace PressGang\Snippets\Acf;
 
+use PressGang\Attributes\Action;
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,16 +18,9 @@ use PressGang\Snippets\SnippetInterface;
 class GoogleMaps implements SnippetInterface {
 
 	/**
-	 * Registers Customizer controls for the Google Maps API key, stores the key
-	 * in ACF settings on init, and filters the ACF Google Map field API array.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'acf/init', [ $this, 'set_google_maps_key' ] );
-		\add_action( 'customize_register', [ $this, 'customizer' ] );
-		\add_filter( 'acf/fields/google_map/api', [ $this, 'get_google_maps_key' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Stores the Google Maps API key in ACF's internal settings so that all
@@ -33,6 +28,7 @@ class GoogleMaps implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'acf/init' )]
 	public function set_google_maps_key(): void {
 		if ( $google_maps_key = filter_var( \get_theme_mod( 'acf_google_maps_key' ), FILTER_SANITIZE_FULL_SPECIAL_CHARS ) ) {
 			\acf_update_setting( 'acf_google_maps_key', $google_maps_key );
@@ -48,6 +44,7 @@ class GoogleMaps implements SnippetInterface {
 	 *
 	 * @return array<string, string> Modified API parameters with the key set.
 	 */
+	#[Filter( 'acf/fields/google_map/api' )]
 	public function get_google_maps_key( array $api ): array {
 		if ( $google_maps_key = filter_var( \get_theme_mod( 'acf_google_maps_key' ), FILTER_SANITIZE_FULL_SPECIAL_CHARS ) ) {
 			$api['key'] = $google_maps_key;
@@ -64,6 +61,7 @@ class GoogleMaps implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function customizer( \WP_Customize_Manager $wp_customize ): void {
 		if ( ! $wp_customize->get_section( 'google' ) ) {
 			$wp_customize->add_section( 'google', [

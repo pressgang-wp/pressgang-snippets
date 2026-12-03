@@ -11,14 +11,14 @@ use PressGang\Tests\Snippets\Unit\TestCase;
  */
 class RobotsTxtTest extends TestCase {
 
-	public function test_constructor_registers_filter(): void {
+	public function test_registers_filter(): void {
 		Filters\expectAdded( 'robots_txt' )->once();
 
-		new RobotsTxt( [] );
+		self::boot( new RobotsTxt( [] ) );
 	}
 
 	public function test_filter_robots_txt_uses_generic_wordpress_defaults(): void {
-		$snippet = new RobotsTxt( [] );
+		$snippet = self::boot( new RobotsTxt( [] ) );
 
 		$output = $snippet->filter_robots_txt( '', true );
 
@@ -29,7 +29,7 @@ class RobotsTxtTest extends TestCase {
 	}
 
 	public function test_filter_robots_txt_uses_configured_rules(): void {
-		$snippet = new RobotsTxt(
+		$snippet = self::boot( new RobotsTxt(
 			[
 				'allow'       => '/wp-admin/admin-ajax.php',
 				'disallow'    => [
@@ -39,7 +39,7 @@ class RobotsTxtTest extends TestCase {
 				],
 				'sitemap_url' => 'https://example.com/sitemap_index.xml',
 			]
-		);
+		) );
 
 		$output = $snippet->filter_robots_txt( '', true );
 
@@ -50,12 +50,12 @@ class RobotsTxtTest extends TestCase {
 	}
 
 	public function test_configured_empty_rule_lists_override_defaults(): void {
-		$snippet = new RobotsTxt(
+		$snippet = self::boot( new RobotsTxt(
 			[
 				'allow'    => [],
 				'disallow' => [],
 			]
-		);
+		) );
 
 		$output = $snippet->filter_robots_txt( '', true );
 

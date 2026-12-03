@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -30,15 +31,13 @@ class BigImageScaling implements SnippetInterface {
 	protected int $image_max_width;
 
 	/**
-	 * Stores the configured maximum dimension and hooks into the
-	 * big_image_size_threshold filter.
+	 * Stores the configured maximum dimension.
 	 *
 	 * @param array<string, mixed> $args Optional. Supports:
 	 *     - 'image_max_width': int — maximum pixel dimension (default 2880).
 	 */
 	public function __construct( array $args ) {
 		$this->image_max_width = $args['image_max_width'] ?? self::DEFAULT_IMAGE_MAX_WIDTH;
-		\add_filter( 'big_image_size_threshold', [ $this, 'big_image_size_threshold' ], 999, 1 );
 	}
 
 	/**
@@ -47,6 +46,7 @@ class BigImageScaling implements SnippetInterface {
 	 *
 	 * @return int The maximum pixel dimension for image scaling.
 	 */
+	#[Filter( 'big_image_size_threshold', priority: 999 )]
 	public function big_image_size_threshold(): int {
 		return $this->image_max_width;
 	}

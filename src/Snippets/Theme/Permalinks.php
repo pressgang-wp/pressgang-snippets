@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -23,8 +24,7 @@ class Permalinks implements SnippetInterface {
 	protected array $rewrite_rules;
 
 	/**
-	 * Merges the provided args with defaults and hooks into
-	 * generate_rewrite_rules.
+	 * Merges the provided args with defaults.
 	 *
 	 * @param array<string, bool> $args Folder names mapped to booleans.
 	 *     Defaults: css => true, js => true, img => true, fonts => true,
@@ -40,8 +40,6 @@ class Permalinks implements SnippetInterface {
 		];
 
 		$this->rewrite_rules = \wp_parse_args( $args, $defaults );
-
-		\add_action( 'generate_rewrite_rules', [ $this, 'add_rewrites' ] );
 	}
 
 	/**
@@ -52,6 +50,7 @@ class Permalinks implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'generate_rewrite_rules' )]
 	public function add_rewrites( \WP_Rewrite $wp_rewrite ): void {
 		$var        = explode( '/themes/', \get_stylesheet_directory() );
 		$theme_name = next( $var );

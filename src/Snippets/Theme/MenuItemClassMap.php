@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -25,8 +26,6 @@ class MenuItemClassMap implements SnippetInterface {
 	 */
 	public function __construct( array $args ) {
 		$this->classmap = $args;
-
-		\add_filter( 'timber/menuitem/classmap', [ $this, 'add_menu_item_classes' ] );
 	}
 
 	/**
@@ -36,6 +35,7 @@ class MenuItemClassMap implements SnippetInterface {
 	 *
 	 * @return array
 	 */
+	#[Filter( 'timber/menuitem/classmap' )]
 	public function add_menu_item_classes( array $classmap ): array {
 		return array_merge( $classmap, $this->classmap );
 	}

@@ -15,18 +15,18 @@ class AutoTaxonomyMenuTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_filters(): void {
+	public function test_registers_filters(): void {
 		Filters\expectAdded( 'acf/load_field/name=taxonomy_sub_menu' )->once();
 		Filters\expectAdded( 'wp_get_nav_menu_items' )->once();
 
-		new AutoTaxonomyMenu( [] );
+		self::boot( new AutoTaxonomyMenu( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_taxonomy_select_populates_choices(): void {
-		$snippet = new AutoTaxonomyMenu( [] );
+		$snippet = self::boot( new AutoTaxonomyMenu( [] ) );
 
 		Functions\expect( 'get_taxonomies' )
 			->once()
@@ -47,7 +47,7 @@ class AutoTaxonomyMenuTest extends TestCase {
 	 * @return void
 	 */
 	public function test_add_sub_menu_items_appends_terms(): void {
-		$snippet = new AutoTaxonomyMenu( [] );
+		$snippet = self::boot( new AutoTaxonomyMenu( [] ) );
 
 		$item = (object) [ 'ID' => 10 ];
 

@@ -56,10 +56,10 @@ class OpenGraphTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hook(): void {
+	public function test_registers_hook(): void {
 		Actions\expectAdded( 'wp_head' )->once();
 
-		new OpenGraph( [] );
+		self::boot( new OpenGraph( [] ) );
 	}
 
 	/**

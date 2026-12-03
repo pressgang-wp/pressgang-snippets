@@ -16,18 +16,18 @@ class WooCommerceSearchTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Filters\expectAdded( 'search_post_types' )->once();
 		Actions\expectAdded( 'woocommerce_after_shop_loop' )->once();
 
-		new Search( [] );
+		self::boot( new Search( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_search_post_types_returns_products(): void {
-		$snippet = new Search( [] );
+		$snippet = self::boot( new Search( [] ) );
 
 		$this->assertSame( [ 'product' ], $snippet->search_post_types() );
 	}
@@ -36,7 +36,7 @@ class WooCommerceSearchTest extends TestCase {
 	 * @return void
 	 */
 	public function test_add_search_pagination_sets_globals(): void {
-		$snippet = new Search( [] );
+		$snippet = self::boot( new Search( [] ) );
 
 		Functions\expect( 'is_search' )
 			->once()

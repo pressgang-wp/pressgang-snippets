@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Integration;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -26,7 +27,6 @@ class DisableRelevanssiOnArchive implements SnippetInterface {
 	 */
 	public function __construct( array $args ) {
 		$this->post_type = $args['post_type'];
-		\add_action( 'template_redirect', [ $this, 'remove_relevanssi' ] );
 	}
 
 	/**
@@ -34,6 +34,7 @@ class DisableRelevanssiOnArchive implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'template_redirect' )]
 	public function remove_relevanssi(): void {
 		if ( \is_post_type_archive( $this->post_type ) ) {
 			\remove_filter( 'posts_request', 'relevanssi_prevent_default_request' );

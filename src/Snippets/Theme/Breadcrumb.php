@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 use \Twig\Environment;
 use \Twig\TwigFunction;
@@ -41,7 +42,7 @@ class Breadcrumb implements SnippetInterface {
 	protected array $post_type_pages = [];
 
 	/**
-	 * Registers the breadcrumb() function with the Timber/Twig environment.
+	 * Stores the breadcrumb configuration.
 	 *
 	 * @param array<string, mixed> $args Optional configuration:
 	 *     - home (bool, default true): start the trail with a "Home" link.
@@ -52,7 +53,6 @@ class Breadcrumb implements SnippetInterface {
 	public function __construct( array $args ) {
 		$this->home            = (bool) ( $args['home'] ?? true );
 		$this->post_type_pages = $args['post_type_pages'] ?? [];
-		\add_filter( 'timber/twig', [ $this, 'add_to_twig' ] );
 	}
 
 	/**
@@ -63,6 +63,7 @@ class Breadcrumb implements SnippetInterface {
 	 *
 	 * @return Environment The modified Twig environment.
 	 */
+	#[Filter( 'timber/twig' )]
 	public function add_to_twig( Environment $twig ): Environment {
 		$twig->addFunction( new TwigFunction( 'breadcrumb', [ $this, 'render' ] ) );
 

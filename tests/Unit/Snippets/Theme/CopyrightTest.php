@@ -5,8 +5,8 @@ use PressGang\Snippets\Theme\Copyright;
 use PressGang\Tests\Snippets\Unit\TestCase;
 
 class CopyrightTest extends TestCase {
-    public function test_constructor_registers_customizer_hook(): void {
+    public function test_registers_customizer_hook(): void {
         Actions\expectAdded('customize_register')->once();
-        new Copyright([]);
+        self::boot( new Copyright([]) );
     }
 }

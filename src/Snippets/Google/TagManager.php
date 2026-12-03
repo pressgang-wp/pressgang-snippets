@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Google;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 
@@ -18,16 +19,9 @@ use Timber\Timber;
 class TagManager implements SnippetInterface {
 
 	/**
-	 * Registers Customizer controls for the GTM container ID and
-	 * logged-in-user toggle, and hooks the script and noscript output.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-		\add_action( 'wp_head', [ $this, 'script' ], 500 );
-		\add_action( 'wp_body_open', [ $this, 'no_script' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds the GTM container ID setting and a "track logged-in users"
@@ -37,6 +31,7 @@ class TagManager implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_google_section_exists( $wp_customize );
 		$this->add_container_id_setting( $wp_customize );
@@ -49,6 +44,7 @@ class TagManager implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head', priority: 500 )]
 	public function script(): void {
 		$container_id = $this->get_container_id();
 		if ( ! $container_id ) {
@@ -68,6 +64,7 @@ class TagManager implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_body_open' )]
 	public function no_script(): void {
 		if ( ! $this->should_render_for_current_user() ) {
 			return;

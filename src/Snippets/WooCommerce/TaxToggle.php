@@ -2,6 +2,8 @@
 
 namespace PressGang\Snippets\WooCommerce;
 
+use PressGang\Attributes\Action;
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 use Twig\Environment;
@@ -23,18 +25,13 @@ class TaxToggle implements SnippetInterface {
 	private string $default_cart_display;
 
 	/**
-	 * Registers hooks, loads defaults, and registers the Twig function.
+	 * Loads the default shop and cart tax display settings.
 	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
 	public function __construct( array $args ) {
 		$this->default_shop_display = (string) \get_option( 'woocommerce_tax_display_shop' );
 		$this->default_cart_display = (string) \get_option( 'woocommerce_tax_display_cart' );
-
-		\add_filter( 'timber/twig', [ $this, 'add_to_twig' ], 100, 1 );
-		\add_filter( 'option_woocommerce_tax_display_shop', [ $this, 'filter_tax_display' ], 10, 1 );
-		\add_filter( 'option_woocommerce_tax_display_cart', [ $this, 'filter_tax_display' ], 10, 1 );
-		\add_action( 'init', [ $this, 'set_tax_display' ] );
 	}
 
 	/**
@@ -42,6 +39,7 @@ class TaxToggle implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'init' )]
 	public function set_tax_display(): void {
 		if ( ! isset( $_POST[ self::COOKIE_NAME . '_toggle' ] ) ) {
 			return;
@@ -64,6 +62,7 @@ class TaxToggle implements SnippetInterface {
 	 *
 	 * @return Environment
 	 */
+	#[Filter( 'timber/twig', priority: 100 )]
 	public function add_to_twig( Environment $twig ): Environment {
 		$twig->addFunction( new TwigFunction( 'tax_toggle', [ $this, 'render_tax_toggle' ] ) );
 
@@ -89,6 +88,8 @@ class TaxToggle implements SnippetInterface {
 	 *
 	 * @return string
 	 */
+	#[Filter( 'option_woocommerce_tax_display_shop' )]
+	#[Filter( 'option_woocommerce_tax_display_cart' )]
 	public function filter_tax_display( string $value ): string {
 		return $this->get_tax_display();
 	}

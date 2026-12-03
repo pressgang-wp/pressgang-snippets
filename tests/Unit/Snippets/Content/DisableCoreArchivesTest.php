@@ -25,7 +25,7 @@ class DisableCoreArchivesTest extends TestCase {
 		Filters\expectAdded( 'pre_handle_404' )->once()->with( Mockery::type( 'array' ), 10, 2 );
 		Filters\expectAdded( 'redirect_canonical' )->once()->with( Mockery::type( 'array' ) );
 
-		new DisableCoreArchives( [] );
+		self::boot( new DisableCoreArchives( [] ) );
 	}
 
 	/**
@@ -38,14 +38,14 @@ class DisableCoreArchivesTest extends TestCase {
 		Filters\expectAdded( 'author_rewrite_rules' )->never();
 		Filters\expectAdded( 'date_rewrite_rules' )->never();
 
-		new DisableCoreArchives( [ 'routes' => [ 'post', 'category', 'tag', 'unsupported' ] ] );
+		self::boot( new DisableCoreArchives( [ 'routes' => [ 'post', 'category', 'tag', 'unsupported' ] ] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_remove_rewrite_rules_returns_an_empty_array(): void {
-		$snippet = new DisableCoreArchives( [] );
+		$snippet = self::boot( new DisableCoreArchives( [] ) );
 
 		$this->assertSame( [], $snippet->remove_rewrite_rules( [ '^author/(.+)' => 'index.php?author_name=$matches[1]' ] ) );
 	}
@@ -54,7 +54,7 @@ class DisableCoreArchivesTest extends TestCase {
 	 * @return void
 	 */
 	public function test_disabled_author_query_becomes_a_404(): void {
-		$snippet = new DisableCoreArchives( [ 'routes' => [ 'author' ] ] );
+		$snippet = self::boot( new DisableCoreArchives( [ 'routes' => [ 'author' ] ] ) );
 		$query   = Mockery::mock( 'WP_Query' );
 
 		$query->shouldReceive( 'is_author' )->once()->andReturn( true );
@@ -71,7 +71,7 @@ class DisableCoreArchivesTest extends TestCase {
 	 */
 	public function test_disabled_post_does_not_remove_shared_rewrite_rules(): void {
 		Filters\expectAdded( 'post_rewrite_rules' )->never();
-		$snippet = new DisableCoreArchives( [ 'routes' => [ 'post' ] ] );
+		$snippet = self::boot( new DisableCoreArchives( [ 'routes' => [ 'post' ] ] ) );
 		$query   = Mockery::mock( 'WP_Query' );
 
 		$query->shouldReceive( 'is_singular' )->once()->with( 'post' )->andReturn( true );
@@ -87,7 +87,7 @@ class DisableCoreArchivesTest extends TestCase {
 	 * @return void
 	 */
 	public function test_unrelated_query_preserves_existing_status_handling(): void {
-		$snippet = new DisableCoreArchives( [ 'routes' => [ 'author', 'date' ] ] );
+		$snippet = self::boot( new DisableCoreArchives( [ 'routes' => [ 'author', 'date' ] ] ) );
 		$query   = Mockery::mock( 'WP_Query' );
 
 		$query->shouldReceive( 'is_author' )->once()->andReturn( false );
@@ -107,7 +107,7 @@ class DisableCoreArchivesTest extends TestCase {
 	 * @return void
 	 */
 	public function test_existing_preemption_is_preserved_without_inspecting_query(): void {
-		$snippet = new DisableCoreArchives( [] );
+		$snippet = self::boot( new DisableCoreArchives( [] ) );
 		$query   = Mockery::mock( 'WP_Query' );
 
 		$query->shouldNotReceive( 'is_author' );

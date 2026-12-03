@@ -15,17 +15,17 @@ class RemoveImageSizesTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hook(): void {
+	public function test_registers_hook(): void {
 		Actions\expectAdded( 'init' )->once();
 
-		new RemoveImageSizes( [] );
+		self::boot( new RemoveImageSizes( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_remove_sizes_removes_all(): void {
-		$snippet = new RemoveImageSizes( [] );
+		$snippet = self::boot( new RemoveImageSizes( [] ) );
 
 		Functions\expect( 'get_intermediate_image_sizes' )
 			->once()

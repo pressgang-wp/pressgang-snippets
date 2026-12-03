@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Seo;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,13 +17,9 @@ use PressGang\Snippets\SnippetInterface;
 class Title implements SnippetInterface {
 
 	/**
-	 * Hooks into the wp_title filter.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'wp_title', [ $this, 'filter_wp_title' ], 10, 3 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Filters the wp_title output, delegating to context-specific helpers
@@ -34,6 +31,7 @@ class Title implements SnippetInterface {
 	 *
 	 * @return string The modified title.
 	 */
+	#[Filter( 'wp_title' )]
 	public function filter_wp_title( string $title, string $separator, string $location ): string {
 		$separator = trim( $separator );
 		$separator = $separator ? " {$separator} " : ' ';

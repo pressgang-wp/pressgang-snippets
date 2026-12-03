@@ -14,17 +14,17 @@ class RemoveOembedAuthorTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_filter(): void {
+	public function test_registers_filter(): void {
 		Filters\expectAdded( 'oembed_response_data' )->once();
 
-		new RemoveOembedAuthor( [] );
+		self::boot( new RemoveOembedAuthor( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_removes_author_fields(): void {
-		$snippet = new RemoveOembedAuthor( [] );
+		$snippet = self::boot( new RemoveOembedAuthor( [] ) );
 
 		$data = [
 			'title'      => 'My Post',
@@ -45,7 +45,7 @@ class RemoveOembedAuthorTest extends TestCase {
 	 * @return void
 	 */
 	public function test_handles_data_without_author_fields(): void {
-		$snippet = new RemoveOembedAuthor( [] );
+		$snippet = self::boot( new RemoveOembedAuthor( [] ) );
 
 		$data   = [ 'title' => 'My Post', 'html' => '<p>content</p>' ];
 		$result = $snippet->disable_embeds_filter_oembed_response_data( $data );

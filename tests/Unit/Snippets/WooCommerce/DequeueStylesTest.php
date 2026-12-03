@@ -14,17 +14,17 @@ class DequeueStylesTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_filter(): void {
+	public function test_registers_filter(): void {
 		Filters\expectAdded( 'woocommerce_enqueue_styles' )->once();
 
-		new DequeueStyles( [] );
+		self::boot( new DequeueStyles( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_dequeue_styles_removes_wc_style_keys(): void {
-		$snippet = new DequeueStyles( [] );
+		$snippet = self::boot( new DequeueStyles( [] ) );
 
 		$styles = [
 			'woocommerce-general'     => [ 'src' => '/path/general.css' ],
@@ -45,7 +45,7 @@ class DequeueStylesTest extends TestCase {
 	 * @return void
 	 */
 	public function test_dequeue_styles_preserves_other_keys(): void {
-		$snippet = new DequeueStyles( [] );
+		$snippet = self::boot( new DequeueStyles( [] ) );
 
 		$styles = [
 			'my-shop-styles' => [ 'src' => '/path/shop.css' ],
@@ -61,7 +61,7 @@ class DequeueStylesTest extends TestCase {
 	 * @return void
 	 */
 	public function test_dequeue_styles_handles_empty_array(): void {
-		$snippet = new DequeueStyles( [] );
+		$snippet = self::boot( new DequeueStyles( [] ) );
 
 		$result = $snippet->dequeue_styles( [] );
 

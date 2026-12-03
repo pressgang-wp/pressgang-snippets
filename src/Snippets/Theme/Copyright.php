@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,13 +17,9 @@ use PressGang\Snippets\SnippetInterface;
 class Copyright implements SnippetInterface {
 
 	/**
-	 * Registers the Customizer controls for the copyright text field.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds a "Footer" Customizer section (if it doesn't exist) and registers
@@ -32,6 +29,7 @@ class Copyright implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_footer_section_exists( $wp_customize );
 		$this->add_copyright_setting( $wp_customize );

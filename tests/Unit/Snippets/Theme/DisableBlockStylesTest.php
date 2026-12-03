@@ -15,12 +15,12 @@ class DisableBlockStylesTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_late_enqueue_hook(): void {
+	public function test_registers_late_enqueue_hook(): void {
 		Actions\expectAdded( 'wp_enqueue_scripts' )
 			->once()
-			->with( \Mockery::type( 'array' ), 999 );
+			->with( \Mockery::type( 'array' ), 999, 0 );
 
-		new DisableBlockStyles( [] );
+		self::boot( new DisableBlockStyles( [] ) );
 	}
 
 	/**
@@ -30,7 +30,7 @@ class DisableBlockStylesTest extends TestCase {
 		Functions\expect( 'wp_dequeue_style' )->times( 6 );
 		Functions\expect( 'wp_deregister_style' )->times( 6 );
 
-		( new DisableBlockStyles( [] ) )->dequeue_block_styles();
+		( self::boot( new DisableBlockStyles( [] ) ) )->dequeue_block_styles();
 	}
 
 	/**
@@ -40,6 +40,6 @@ class DisableBlockStylesTest extends TestCase {
 		Functions\expect( 'wp_dequeue_style' )->once()->with( 'my-style' );
 		Functions\expect( 'wp_deregister_style' )->once()->with( 'my-style' );
 
-		( new DisableBlockStyles( [ 'handles' => [ 'my-style' ] ] ) )->dequeue_block_styles();
+		( self::boot( new DisableBlockStyles( [ 'handles' => [ 'my-style' ] ] ) ) )->dequeue_block_styles();
 	}
 }

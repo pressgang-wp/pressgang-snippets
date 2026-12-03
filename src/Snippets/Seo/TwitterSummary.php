@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Seo;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 
@@ -21,14 +22,9 @@ use Timber\Timber;
 class TwitterSummary implements SnippetInterface {
 
 	/**
-	 * Hooks the Twitter Card meta tag output into wp_head at a high priority.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-		\add_action( 'wp_head', [ $this, 'add_meta_tags' ], 5 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds Customizer fields for the Twitter site and creator handles.
@@ -37,6 +33,7 @@ class TwitterSummary implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_twitter_section_exists( $wp_customize );
 		$this->add_site_handle_setting( $wp_customize );
@@ -49,6 +46,7 @@ class TwitterSummary implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head', priority: 5 )]
 	public function add_meta_tags(): void {
 		if ( ! \apply_filters( 'pressgang_twitter_enabled', ! $this->yoast_outputs_twitter() ) ) {
 			return;

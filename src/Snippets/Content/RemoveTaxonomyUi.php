@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Content;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -33,8 +34,6 @@ class RemoveTaxonomyUi implements SnippetInterface {
 	public function __construct( array $args ) {
 		$this->taxonomy  = $args['taxonomy'] ?? 'post_tag';
 		$this->post_type = $args['post_type'] ?? 'post';
-
-		\add_action( 'admin_menu', [ $this, 'remove_taxonomy_ui' ] );
 	}
 
 	/**
@@ -46,6 +45,7 @@ class RemoveTaxonomyUi implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'admin_menu' )]
 	public function remove_taxonomy_ui(): void {
 
 		$parent  = $this->post_type === 'post' ? 'edit.php' : "edit.php?post_type={$this->post_type}";

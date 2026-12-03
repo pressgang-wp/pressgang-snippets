@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Content;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -21,15 +22,12 @@ class RequireFeaturedImage implements SnippetInterface {
 	private const TRANSIENT_KEY = 'pressgang_has_post_thumbnail';
 
 	/**
-	 * Registers hooks for featured image enforcement.
+	 * Stores the post types that require a featured image.
 	 *
 	 * @param array{post_types?: array<int, string>} $args
 	 */
 	public function __construct( array $args ) {
 		$this->post_types = $args['post_types'] ?? $this->post_types;
-
-		\add_action( 'save_post', [ $this, 'check_featured_image' ] );
-		\add_action( 'admin_notices', [ $this, 'featured_image_error' ] );
 	}
 
 	/**
@@ -39,6 +37,7 @@ class RequireFeaturedImage implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'save_post' )]
 	public function check_featured_image( int $post_id ): void {
 		if ( \wp_is_post_autosave( $post_id ) || \wp_is_post_revision( $post_id ) ) {
 			return;
@@ -67,6 +66,7 @@ class RequireFeaturedImage implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'admin_notices' )]
 	public function featured_image_error(): void {
 		if ( \get_transient( self::TRANSIENT_KEY ) !== 'no' ) {
 			return;

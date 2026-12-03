@@ -14,18 +14,18 @@ class PlainTextPasteTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_filters(): void {
+	public function test_registers_filters(): void {
 		Filters\expectAdded( 'tiny_mce_before_init' )->once();
 		Filters\expectAdded( 'teeny_mce_before_init' )->once();
 
-		new PlainTextPaste( [] );
+		self::boot( new PlainTextPaste( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_plain_text_paste_sets_flags(): void {
-		$snippet = new PlainTextPaste( [] );
+		$snippet = self::boot( new PlainTextPaste( [] ) );
 		$result  = $snippet->plain_text_paste( [ 'toolbar1' => 'bold italic' ] );
 
 		$this->assertTrue( $result['paste_text_sticky'] );

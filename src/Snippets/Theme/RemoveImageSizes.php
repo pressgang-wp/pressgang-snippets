@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -14,19 +15,16 @@ use PressGang\Snippets\SnippetInterface;
 class RemoveImageSizes implements SnippetInterface {
 
 	/**
-	 * Hooks into init to remove image sizes.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'init', [ $this, 'remove_sizes' ], 1000 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Removes all intermediate image sizes.
 	 *
 	 * @return void
 	 */
+	#[Action( 'init', priority: 1000 )]
 	public function remove_sizes(): void {
 		foreach ( \get_intermediate_image_sizes() as $size ) {
 			\remove_image_size( $size );

@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Integration;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -15,15 +16,9 @@ use PressGang\Snippets\SnippetInterface;
 class CookieYes implements SnippetInterface {
 
 	/**
-	 * Registers Customizer controls for the CookieYes ID and hooks the script
-	 * enqueue into wp_enqueue_scripts.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-		\add_action( 'wp_enqueue_scripts', [ $this, 'cookieyes_header_script' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds a "CookieYes" Customizer section with a text field for the site ID.
@@ -32,6 +27,7 @@ class CookieYes implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_cookieyes_section_exists( $wp_customize );
 		$this->add_cookieyes_id_setting( $wp_customize );
@@ -43,6 +39,7 @@ class CookieYes implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_enqueue_scripts' )]
 	public function cookieyes_header_script(): void {
 		$cookieyes_id = $this->get_cookieyes_id();
 		if ( ! $cookieyes_id ) {

@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -14,14 +15,9 @@ use PressGang\Snippets\SnippetInterface;
 class PlainTextPaste implements SnippetInterface {
 
 	/**
-	 * Registers TinyMCE filters to enable plain-text paste defaults.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'tiny_mce_before_init', [ $this, 'plain_text_paste' ] );
-		\add_filter( 'teeny_mce_before_init', [ $this, 'plain_text_paste' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Sets TinyMCE paste settings to stick to plain text.
@@ -30,6 +26,8 @@ class PlainTextPaste implements SnippetInterface {
 	 *
 	 * @return array<string, mixed> Updated TinyMCE settings.
 	 */
+	#[Filter( 'tiny_mce_before_init' )]
+	#[Filter( 'teeny_mce_before_init' )]
 	public function plain_text_paste( array $mce_init ): array {
 		$mce_init['paste_text_sticky']         = true;
 		$mce_init['paste_text_sticky_default'] = true;

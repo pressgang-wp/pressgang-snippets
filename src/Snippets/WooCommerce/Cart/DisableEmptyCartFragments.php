@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\WooCommerce\Cart;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -18,9 +19,7 @@ class DisableEmptyCartFragments implements SnippetInterface {
 	/**
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'woocommerce_get_script_data', [ $this, 'filter_script_data' ], 10, 2 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Suppresses cart-fragments localization for empty carts off the cart flow.
@@ -30,6 +29,7 @@ class DisableEmptyCartFragments implements SnippetInterface {
 	 *
 	 * @return mixed Null to drop cart-fragments localization, otherwise $params unchanged.
 	 */
+	#[Filter( 'woocommerce_get_script_data' )]
 	public function filter_script_data( mixed $params, string $handle ): mixed {
 		if ( $handle !== 'wc-cart-fragments' ) {
 			return $params;

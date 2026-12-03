@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\WooCommerce;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -15,13 +16,9 @@ use PressGang\Snippets\SnippetInterface;
 class RemoveDownloads implements SnippetInterface {
 
 	/**
-	 * Hooks into the woocommerce_account_menu_items filter.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'woocommerce_account_menu_items', [ $this, 'filter_account_menu_items' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Removes the 'downloads' key from the account menu items array.
@@ -30,6 +27,7 @@ class RemoveDownloads implements SnippetInterface {
 	 *
 	 * @return array<string, string> The filtered menu items.
 	 */
+	#[Filter( 'woocommerce_account_menu_items' )]
 	public function filter_account_menu_items( array $items ): array {
 		unset( $items['downloads'] );
 

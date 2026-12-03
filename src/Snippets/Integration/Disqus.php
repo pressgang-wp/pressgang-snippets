@@ -2,6 +2,8 @@
 
 namespace PressGang\Snippets\Integration;
 
+use PressGang\Attributes\Action;
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -14,15 +16,9 @@ use PressGang\Snippets\SnippetInterface;
 class Disqus implements SnippetInterface {
 
 	/**
-	 * Registers Customizer controls and hooks into comments_template to render
-	 * the Disqus embed.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-		\add_filter( 'comments_template', [ $this, 'render' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds a text field for the Disqus shortname to the Customizer.
@@ -31,6 +27,7 @@ class Disqus implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_disqus_section_exists( $wp_customize );
 
@@ -56,6 +53,7 @@ class Disqus implements SnippetInterface {
 	 *
 	 * @return string Template path to use.
 	 */
+	#[Filter( 'comments_template' )]
 	public function render( string $template ): string {
 		if ( ! $this->get_shortname() ) {
 			return $template;

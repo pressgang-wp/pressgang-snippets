@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -20,15 +21,12 @@ class WysiwygStyles implements SnippetInterface {
 	private array $styles;
 
 	/**
-	 * Registers TinyMCE filters and stores style configuration.
+	 * Stores style configuration.
 	 *
 	 * @param array{styles?: array<int, array<string, mixed>>} $args
 	 */
 	public function __construct( array $args ) {
 		$this->styles = $args['styles'] ?? $this->get_config_styles();
-
-		\add_filter( 'mce_buttons_2', [ $this, 'show_tinymce_format' ] );
-		\add_filter( 'tiny_mce_before_init', [ $this, 'show_custom_styles_dropdown' ] );
 	}
 
 	/**
@@ -38,6 +36,7 @@ class WysiwygStyles implements SnippetInterface {
 	 *
 	 * @return array<int, string>
 	 */
+	#[Filter( 'mce_buttons_2' )]
 	public function show_tinymce_format( array $buttons ): array {
 		array_unshift( $buttons, 'styleselect' );
 
@@ -51,6 +50,7 @@ class WysiwygStyles implements SnippetInterface {
 	 *
 	 * @return array<string, mixed>
 	 */
+	#[Filter( 'tiny_mce_before_init' )]
 	public function show_custom_styles_dropdown( array $settings ): array {
 		if ( empty( $this->styles ) ) {
 			return $settings;

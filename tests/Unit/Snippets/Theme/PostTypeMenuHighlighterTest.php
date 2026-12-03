@@ -6,13 +6,13 @@ use PressGang\Snippets\Theme\PostTypeMenuHighlighter;
 use PressGang\Tests\Snippets\Unit\TestCase;
 
 class PostTypeMenuHighlighterTest extends TestCase {
-    public function test_constructor_registers_filter(): void {
+    public function test_registers_filter(): void {
         Filters\expectAdded('nav_menu_css_class')->once();
-        new PostTypeMenuHighlighter([]);
+        self::boot( new PostTypeMenuHighlighter([]) );
     }
 
     public function test_removes_managed_classes(): void {
-        $snippet = new PostTypeMenuHighlighter([]);
+        $snippet = self::boot( new PostTypeMenuHighlighter([]) );
 
         Functions\expect('get_post_type')->andReturn('post');
         Functions\expect('is_singular')->andReturn(false);
@@ -30,7 +30,7 @@ class PostTypeMenuHighlighterTest extends TestCase {
     }
 
     public function test_adds_current_page_parent_on_singular_view(): void {
-        $snippet = new PostTypeMenuHighlighter([]);
+        $snippet = self::boot( new PostTypeMenuHighlighter([]) );
 
         $wp = new \stdClass();
         $wp->request = 'projects/my-project';
@@ -49,7 +49,7 @@ class PostTypeMenuHighlighterTest extends TestCase {
     }
 
     public function test_adds_current_page_item_on_archive_view(): void {
-        $snippet = new PostTypeMenuHighlighter([]);
+        $snippet = self::boot( new PostTypeMenuHighlighter([]) );
 
         Functions\expect('get_post_type')->andReturn('project');
         Functions\expect('is_singular')->with('project')->andReturn(false);

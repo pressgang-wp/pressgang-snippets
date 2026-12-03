@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\WooCommerce;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 
@@ -21,14 +22,9 @@ class AjaxCartCount implements SnippetInterface {
 	private const CACHE_GROUP = 'pressgang_snippets';
 
 	/**
-	 * Hooks into woocommerce_add_to_cart_fragments to update the cart link
-	 * fragment on AJAX add-to-cart.
-	 *
 	 * @param array $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'woocommerce_add_to_cart_fragments', [ $this, 'cart_count_fragment' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Compiles the cart-link Twig template with the current cart count,
@@ -38,6 +34,7 @@ class AjaxCartCount implements SnippetInterface {
 	 *
 	 * @return array<string, string> The fragments with the updated cart link.
 	 */
+	#[Filter( 'woocommerce_add_to_cart_fragments' )]
 	public function cart_count_fragment( array $fragments ): array {
 		$context = \wp_cache_get( self::CACHE_KEY, self::CACHE_GROUP );
 

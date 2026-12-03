@@ -15,17 +15,17 @@ class HiddenSearchFixTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hook(): void {
+	public function test_registers_hook(): void {
 		Actions\expectAdded( 'pre_get_posts' )->once();
 
-		new HiddenSearchFix( [] );
+		self::boot( new HiddenSearchFix( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_hidden_search_query_applies_tax_query(): void {
-		$snippet = new HiddenSearchFix( [] );
+		$snippet = self::boot( new HiddenSearchFix( [] ) );
 
 		Functions\expect( 'is_admin' )
 			->once()

@@ -15,17 +15,17 @@ class AdminAuthorFilterTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hook(): void {
+	public function test_registers_hook(): void {
 		Actions\expectAdded( 'restrict_manage_posts' )->once();
 
-		new AdminAuthorFilter( [] );
+		self::boot( new AdminAuthorFilter( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_filter_by_the_author_outputs_dropdown(): void {
-		$snippet = new AdminAuthorFilter( [] );
+		$snippet = self::boot( new AdminAuthorFilter( [] ) );
 
 		Functions\expect( 'wp_dropdown_users' )
 			->once()

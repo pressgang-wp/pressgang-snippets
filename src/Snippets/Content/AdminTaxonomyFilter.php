@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Content;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -15,19 +16,16 @@ use PressGang\Snippets\SnippetInterface;
 class AdminTaxonomyFilter implements SnippetInterface {
 
 	/**
-	 * Hooks the taxonomy filter output into the admin list table controls.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'restrict_manage_posts', [ $this, 'admin_taxonomy_filter' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Outputs taxonomy dropdown filters in the admin list table.
 	 *
 	 * @return void
 	 */
+	#[Action( 'restrict_manage_posts' )]
 	public function admin_taxonomy_filter(): void {
 		$taxonomies = \apply_filters( 'admin_taxonomy_filters', \get_taxonomies( [
 			'public'   => true,

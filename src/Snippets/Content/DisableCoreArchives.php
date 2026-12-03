@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Content;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -26,7 +27,7 @@ class DisableCoreArchives implements SnippetInterface {
 	private bool $disabled_request = false;
 
 	/**
-	 * Registers rewrite-rule filters and WordPress's status-handling filter.
+	 * Resolves the routes to disable and registers their rewrite-rule filters.
 	 *
 	 * Supported route names are `post`, `category`, `tag`, `author`, and `date`.
 	 * Author and date archives are disabled by default. Pass an explicit `routes`
@@ -54,9 +55,6 @@ class DisableCoreArchives implements SnippetInterface {
 				\add_filter( $filter, [ $this, 'remove_rewrite_rules' ] );
 			}
 		}
-
-		\add_filter( 'pre_handle_404', [ $this, 'maybe_set_404' ], 10, 2 );
-		\add_filter( 'redirect_canonical', [ $this, 'prevent_canonical_redirect' ] );
 	}
 
 	/**
@@ -80,6 +78,7 @@ class DisableCoreArchives implements SnippetInterface {
 	 * @return bool True when this snippet handled the response; otherwise the
 	 *              existing filter value.
 	 */
+	#[Filter( 'pre_handle_404' )]
 	public function maybe_set_404( bool $preempt, \WP_Query $query ): bool {
 		if ( $preempt || ! $this->is_disabled_route( $query ) ) {
 			return $preempt;
@@ -100,6 +99,7 @@ class DisableCoreArchives implements SnippetInterface {
 	 *
 	 * @return string|false
 	 */
+	#[Filter( 'redirect_canonical' )]
 	public function prevent_canonical_redirect( $redirect_url ) {
 		return $this->disabled_request ? false : $redirect_url;
 	}

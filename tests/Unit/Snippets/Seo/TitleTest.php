@@ -15,17 +15,17 @@ class TitleTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_filter(): void {
+	public function test_registers_filter(): void {
 		Filters\expectAdded( 'wp_title' )->once();
 
-		new Title( [] );
+		self::boot( new Title( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_filter_returns_title_unchanged_for_feeds(): void {
-		$snippet = new Title( [] );
+		$snippet = self::boot( new Title( [] ) );
 
 		Functions\expect( 'is_feed' )
 			->once()
@@ -42,7 +42,7 @@ class TitleTest extends TestCase {
 	 * @return void
 	 */
 	public function test_filter_builds_search_title(): void {
-		$snippet = new Title( [] );
+		$snippet = self::boot( new Title( [] ) );
 
 		$GLOBALS['paged'] = 0;
 
@@ -76,7 +76,7 @@ class TitleTest extends TestCase {
 	 * @return void
 	 */
 	public function test_filter_builds_standard_title_with_right_location(): void {
-		$snippet = new Title( [] );
+		$snippet = self::boot( new Title( [] ) );
 
 		$GLOBALS['paged'] = 0;
 		$GLOBALS['page']  = 0;
@@ -110,7 +110,7 @@ class TitleTest extends TestCase {
 	 * @return void
 	 */
 	public function test_filter_appends_description_on_front_page(): void {
-		$snippet = new Title( [] );
+		$snippet = self::boot( new Title( [] ) );
 
 		$GLOBALS['paged'] = 0;
 		$GLOBALS['page']  = 0;
@@ -143,7 +143,7 @@ class TitleTest extends TestCase {
 	 * @return void
 	 */
 	public function test_filter_appends_page_number_when_paged(): void {
-		$snippet = new Title( [] );
+		$snippet = self::boot( new Title( [] ) );
 
 		$GLOBALS['paged'] = 3;
 		$GLOBALS['page']  = 0;
@@ -171,7 +171,7 @@ class TitleTest extends TestCase {
 	 * @return void
 	 */
 	public function test_search_title_includes_page_number_when_paged(): void {
-		$snippet = new Title( [] );
+		$snippet = self::boot( new Title( [] ) );
 
 		$GLOBALS['paged'] = 2;
 
@@ -198,7 +198,7 @@ class TitleTest extends TestCase {
 	 * @return void
 	 */
 	public function test_standard_title_with_left_location(): void {
-		$snippet = new Title( [] );
+		$snippet = self::boot( new Title( [] ) );
 
 		$GLOBALS['paged'] = 0;
 		$GLOBALS['page']  = 0;

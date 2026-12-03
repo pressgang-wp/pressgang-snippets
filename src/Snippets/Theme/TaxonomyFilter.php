@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 use Twig\Environment;
@@ -53,7 +54,8 @@ class TaxonomyFilter implements SnippetInterface {
 	}
 
 	/**
-	 * Stores taxonomies and hooks into Timber context/Twig filters.
+	 * Stores taxonomies, reads their request inputs and, when any are present,
+	 * adds them to the Timber context.
 	 *
 	 * @param array{taxonomies?: array<int, string>, custom_taxonomies?: array<int, string>} $args
 	 */
@@ -68,8 +70,6 @@ class TaxonomyFilter implements SnippetInterface {
 		if ( ! empty( $this->inputs ) ) {
 			\add_filter( 'timber/context', [ $this, 'add_filter_inputs_to_context' ] );
 		}
-
-		\add_filter( 'timber/twig', [ $this, 'add_taxonomy_lookups_to_twig' ], 100 );
 	}
 
 	/**
@@ -92,6 +92,7 @@ class TaxonomyFilter implements SnippetInterface {
 	 *
 	 * @return Environment
 	 */
+	#[Filter( 'timber/twig', priority: 100 )]
 	public function add_taxonomy_lookups_to_twig( Environment $twig ): Environment {
 		$twig->addFunction( new TwigFunction( 'taxonomy_lookup', [ $this, 'taxonomy_lookup' ] ) );
 

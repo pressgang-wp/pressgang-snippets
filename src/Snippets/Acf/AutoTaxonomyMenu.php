@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Acf;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -14,15 +15,12 @@ use PressGang\Snippets\SnippetInterface;
 class AutoTaxonomyMenu implements SnippetInterface {
 
 	/**
-	 * Registers ACF fields and hooks for populating menu items.
+	 * Registers the snippet's ACF fields.
 	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
 	public function __construct( array $args ) {
 		$this->add_acf_fields();
-
-		\add_filter( 'acf/load_field/name=taxonomy_sub_menu', [ $this, 'taxonomy_select' ] );
-		\add_filter( 'wp_get_nav_menu_items', [ $this, 'add_sub_menu_items' ], 10, 3 );
 	}
 
 	/**
@@ -32,6 +30,7 @@ class AutoTaxonomyMenu implements SnippetInterface {
 	 *
 	 * @return array<string, mixed> Updated field configuration.
 	 */
+	#[Filter( 'acf/load_field/name=taxonomy_sub_menu' )]
 	public function taxonomy_select( array $field ): array {
 		$field['choices'] = [];
 
@@ -55,6 +54,7 @@ class AutoTaxonomyMenu implements SnippetInterface {
 	 *
 	 * @return array<int, \WP_Post> Updated menu items.
 	 */
+	#[Filter( 'wp_get_nav_menu_items' )]
 	public function add_sub_menu_items( array $items, \WP_Term $menu, array $args ): array {
 		if ( \is_admin() || ! function_exists( 'get_field' ) ) {
 			return $items;

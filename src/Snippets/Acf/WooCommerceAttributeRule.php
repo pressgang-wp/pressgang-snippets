@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Acf;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -13,15 +14,9 @@ use PressGang\Snippets\SnippetInterface;
 class WooCommerceAttributeRule implements SnippetInterface {
 
 	/**
-	 * Registers ACF location rule filters.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'acf/location/rule_types', [ $this, 'add_attribute_to_acf' ] );
-		\add_filter( 'acf/location/rule_values/wc_prod_attr', [ $this, 'add_attribute_rules' ] );
-		\add_filter( 'acf/location/rule_match/wc_prod_attr', [ $this, 'match_acf_rules' ], 10, 3 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds the WooCommerce Product Attribute rule group to ACF.
@@ -30,6 +25,7 @@ class WooCommerceAttributeRule implements SnippetInterface {
 	 *
 	 * @return array<string, array<string, string>>
 	 */
+	#[Filter( 'acf/location/rule_types' )]
 	public function add_attribute_to_acf( array $choices ): array {
 		$choices[ \__( "Other", 'acf' ) ]['wc_prod_attr'] = 'WC Product Attribute';
 
@@ -41,6 +37,7 @@ class WooCommerceAttributeRule implements SnippetInterface {
 	 *
 	 * @return array<string, string>
 	 */
+	#[Filter( 'acf/location/rule_values/wc_prod_attr' )]
 	public function add_attribute_rules(): array {
 		$choices = [];
 
@@ -65,6 +62,7 @@ class WooCommerceAttributeRule implements SnippetInterface {
 	 *
 	 * @return bool
 	 */
+	#[Filter( 'acf/location/rule_match/wc_prod_attr' )]
 	public function match_acf_rules( bool $match, array $rule, array $options ): bool {
 		if ( isset( $options['taxonomy'] ) ) {
 			if ( '==' === $rule['operator'] ) {

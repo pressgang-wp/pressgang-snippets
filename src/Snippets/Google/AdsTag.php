@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Google;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 
@@ -17,15 +18,9 @@ use Timber\Timber;
 class AdsTag implements SnippetInterface {
 
 	/**
-	 * Registers a Customizer control for the Google Ads Conversion ID and
-	 * hooks the tracking script into wp_head.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-		\add_action( 'wp_head', [ $this, 'script' ], 500 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds a text field for the Google Ads Conversion ID to the Customizer
@@ -35,6 +30,7 @@ class AdsTag implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_google_section_exists( $wp_customize );
 		$this->add_conversion_id_setting( $wp_customize );
@@ -46,6 +42,7 @@ class AdsTag implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head', priority: 500 )]
 	public function script(): void {
 		$conversion_id = $this->get_conversion_id();
 		if ( ! $conversion_id ) {

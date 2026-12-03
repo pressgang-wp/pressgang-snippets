@@ -3,6 +3,8 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Action;
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -35,8 +37,7 @@ class ArchiveTitles implements SnippetInterface {
 	];
 
 	/**
-	 * Registers Customizer controls for archive titles and hooks the title
-	 * filter into get_the_archive_title.
+	 * Narrows the available title types to those requested.
 	 *
 	 * @param array<string, string> $args Optional. Keys matching
 	 *     available_titles to include (with optional custom defaults). When
@@ -44,9 +45,6 @@ class ArchiveTitles implements SnippetInterface {
 	 */
 	public function __construct( array $args = [] ) {
 		$this->available_titles = ! empty( $args ) ? array_intersect_key( $this->available_titles, $args ) + $args : $this->available_titles;
-
-		\add_action( 'customize_register', [ $this, 'customizer' ] );
-		\add_filter( 'get_the_archive_title', [ $this, 'custom_archive_title' ] );
 	}
 
 	/**
@@ -57,6 +55,7 @@ class ArchiveTitles implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function customizer( \WP_Customize_Manager $wp_customize ): void {
 		if ( ! $wp_customize->get_section( 'archive-titles' ) ) {
 			$wp_customize->add_section( 'archive-titles', [
@@ -87,6 +86,7 @@ class ArchiveTitles implements SnippetInterface {
 	 *
 	 * @return string The customised archive title.
 	 */
+	#[Filter( 'get_the_archive_title' )]
 	public function custom_archive_title( string $title ): string {
 		$modifications = [
 			'is_category'          => [ 'single_cat_title', \single_cat_title( '', false ) ],

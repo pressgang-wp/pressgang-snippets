@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Seo;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 
@@ -15,26 +16,16 @@ use Timber\Timber;
 class Schema implements SnippetInterface {
 
 	/**
-	 * Registers schema render hooks in wp_head.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'wp_head', [ $this, 'organization' ] );
-		\add_action( 'wp_head', [ $this, 'website' ] );
-		\add_action( 'wp_head', [ $this, 'creative_work' ] );
-		\add_action( 'wp_head', [ $this, 'webpage' ] );
-		\add_action( 'wp_head', [ $this, 'blog_posting' ] );
-		\add_action( 'wp_head', [ $this, 'person' ] );
-		\add_action( 'wp_head', [ $this, 'job_posting' ] );
-		\add_action( 'wp_head', [ $this, 'event' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Outputs Organization schema.
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function organization(): void {
 		$social_networks = function_exists( 'get_field' ) ? \get_field( 'social_networks', 'option' ) : [];
 		$same_as = is_array( $social_networks ) ? array_column( $social_networks, 'url' ) : [];
@@ -67,6 +58,7 @@ class Schema implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function website(): void {
 		$data = [
 			'id'   => \get_bloginfo( 'url' ),
@@ -82,6 +74,7 @@ class Schema implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function creative_work(): void {
 		if ( ! \is_singular( 'project' ) ) {
 			return;
@@ -120,6 +113,7 @@ class Schema implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function webpage(): void {
 		if ( ! \is_page() ) {
 			return;
@@ -147,6 +141,7 @@ class Schema implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function blog_posting(): void {
 		if ( ! \is_single() || \get_post_type() !== 'post' ) {
 			return;
@@ -176,6 +171,7 @@ class Schema implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function person(): void {
 		if ( ! \is_single() || \get_post_type() !== 'team_member' ) {
 			return;
@@ -205,6 +201,7 @@ class Schema implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function job_posting(): void {
 		if ( ! \is_single() || \get_post_type() !== 'job' ) {
 			return;
@@ -233,6 +230,7 @@ class Schema implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function event(): void {
 		if ( ! \is_single() || \get_post_type() !== 'event' ) {
 			return;

@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Seo;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -59,7 +60,7 @@ class RobotsTxt implements SnippetInterface {
 	private string $user_agent;
 
 	/**
-	 * Registers the late robots filter and stores normalized config.
+	 * Stores normalized config.
 	 *
 	 * @param array<string, mixed> $args Robots.txt configuration. See class
 	 *                                  docblock for supported keys.
@@ -69,8 +70,6 @@ class RobotsTxt implements SnippetInterface {
 		$this->disallow    = $this->normalize_rules( $args['disallow'] ?? self::DEFAULT_DISALLOW );
 		$this->sitemap_url = \trim( (string) ( $args['sitemap_url'] ?? '' ) );
 		$this->user_agent  = (string) ( $args['user_agent'] ?? '*' );
-
-		\add_filter( 'robots_txt', [ $this, 'filter_robots_txt' ], PHP_INT_MAX, 2 );
 	}
 
 	/**
@@ -86,6 +85,7 @@ class RobotsTxt implements SnippetInterface {
 	 *
 	 * @return string
 	 */
+	#[Filter( 'robots_txt', priority: PHP_INT_MAX )]
 	public function filter_robots_txt( string $output, bool $public ): string {
 		unset( $output, $public );
 

@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -35,7 +36,8 @@ class DisableBlockStyles implements SnippetInterface {
 	protected array $handles;
 
 	/**
-	 * Hooks the dequeue late so it runs after the styles are enqueued.
+	 * Stores the style handles to dequeue. The dequeue is hooked late so it runs
+	 * after the styles are enqueued.
 	 *
 	 * @param array $args {
 	 *     @type array<int, string> $handles Style handles to dequeue (optional).
@@ -43,8 +45,6 @@ class DisableBlockStyles implements SnippetInterface {
 	 */
 	public function __construct( array $args ) {
 		$this->handles = $args['handles'] ?? self::DEFAULT_HANDLES;
-
-		\add_action( 'wp_enqueue_scripts', [ $this, 'dequeue_block_styles' ], 999 );
 	}
 
 	/**
@@ -52,6 +52,7 @@ class DisableBlockStyles implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_enqueue_scripts', priority: 999 )]
 	public function dequeue_block_styles(): void {
 		foreach ( $this->handles as $handle ) {
 			\wp_dequeue_style( $handle );

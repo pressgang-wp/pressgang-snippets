@@ -15,19 +15,19 @@ class ImageSizesTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_init_hook(): void {
+	public function test_registers_init_hook(): void {
 		Actions\expectAdded( 'init' )->once();
 
-		new ImageSizes( [] );
+		self::boot( new ImageSizes( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_setup_updates_default_sizes_via_options(): void {
-		$snippet = new ImageSizes( [
+		$snippet = self::boot( new ImageSizes( [
 			'thumbnail' => [ 'width' => 200, 'height' => 200, 'crop' => true ],
-		] );
+		] ) );
 
 		Functions\expect( 'update_option' )
 			->once()
@@ -48,9 +48,9 @@ class ImageSizesTest extends TestCase {
 	 * @return void
 	 */
 	public function test_setup_registers_custom_sizes(): void {
-		$snippet = new ImageSizes( [
+		$snippet = self::boot( new ImageSizes( [
 			'hero' => [ 'width' => 1920, 'height' => 600, 'crop' => true ],
-		] );
+		] ) );
 
 		Functions\expect( 'add_image_size' )
 			->once()
@@ -63,9 +63,9 @@ class ImageSizesTest extends TestCase {
 	 * @return void
 	 */
 	public function test_setup_disables_default_size_by_zeroing_options(): void {
-		$snippet = new ImageSizes( [
+		$snippet = self::boot( new ImageSizes( [
 			'medium' => false,
-		] );
+		] ) );
 
 		Functions\expect( 'update_option' )
 			->once()
@@ -86,9 +86,9 @@ class ImageSizesTest extends TestCase {
 	 * @return void
 	 */
 	public function test_setup_disables_custom_size_by_removing(): void {
-		$snippet = new ImageSizes( [
+		$snippet = self::boot( new ImageSizes( [
 			'hero' => false,
-		] );
+		] ) );
 
 		Functions\expect( 'remove_image_size' )
 			->once()
@@ -101,9 +101,9 @@ class ImageSizesTest extends TestCase {
 	 * @return void
 	 */
 	public function test_defaults_for_missing_width_height_crop(): void {
-		$snippet = new ImageSizes( [
+		$snippet = self::boot( new ImageSizes( [
 			'banner' => [ 'width' => 800 ],
-		] );
+		] ) );
 
 		// width=800, height defaults to 0, crop defaults to false
 		// But since height=0 the custom size won't be added (width > 0 && height > 0 check)
@@ -117,9 +117,9 @@ class ImageSizesTest extends TestCase {
 	 * @return void
 	 */
 	public function test_default_sizes_use_fallback_values(): void {
-		$snippet = new ImageSizes( [
+		$snippet = self::boot( new ImageSizes( [
 			'thumbnail' => [ 'width' => 150 ],
-		] );
+		] ) );
 
 		// Default sizes always call update_option, even with height=0
 		Functions\expect( 'update_option' )

@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -23,13 +24,9 @@ class PostTypeMenuHighlighter implements SnippetInterface {
 	private const MANAGED_CLASSES = [ 'current_page_parent', 'current_page_item' ];
 
 	/**
-	 * Hooks into the nav_menu_css_class filter.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args = [] ) {
-		\add_filter( 'nav_menu_css_class', [ $this, 'custom_menu_classes' ], 10, 2 );
-	}
+	public function __construct( array $args = [] ) {}
 
 	/**
 	 * Adjusts nav-menu CSS classes for the current custom post type context.
@@ -39,6 +36,7 @@ class PostTypeMenuHighlighter implements SnippetInterface {
 	 *
 	 * @return array<int, string> The modified CSS classes.
 	 */
+	#[Filter( 'nav_menu_css_class' )]
 	public function custom_menu_classes( array $classes, \WP_Post $item ): array {
 		$current_post_type = \get_post_type();
 

@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Google;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 
@@ -19,14 +20,9 @@ use Timber\Timber;
 class Recaptcha implements SnippetInterface {
 
 	/**
-	 * Registers Customizer controls for the reCAPTCHA site key and secret
-	 * under the shared "Google" section.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds the Google reCAPTCHA site key and secret settings to the Customizer.
@@ -35,6 +31,7 @@ class Recaptcha implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_google_section_exists( $wp_customize );
 		$this->add_site_key_setting( $wp_customize );

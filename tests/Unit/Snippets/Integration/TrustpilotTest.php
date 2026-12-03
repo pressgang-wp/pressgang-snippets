@@ -31,19 +31,19 @@ class TrustpilotTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Actions\expectAdded( 'customize_register' )->once();
 		Actions\expectAdded( 'wp_enqueue_scripts' )->once();
 		Filters\expectAdded( 'timber/twig' )->once();
 
-		new Trustpilot( [] );
+		self::boot( new Trustpilot( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_register_scripts_enqueues_trustpilot(): void {
-		$snippet = new Trustpilot( [] );
+		$snippet = self::boot( new Trustpilot( [] ) );
 
 		Functions\expect( 'wp_register_script' )
 			->once()
@@ -66,7 +66,7 @@ class TrustpilotTest extends TestCase {
 	 * @return void
 	 */
 	public function test_add_to_twig_adds_function(): void {
-		$snippet = new Trustpilot( [] );
+		$snippet = self::boot( new Trustpilot( [] ) );
 
 		$twig = \Mockery::mock( \Twig\Environment::class );
 		$twig->shouldReceive( 'addFunction' )

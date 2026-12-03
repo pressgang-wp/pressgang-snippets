@@ -14,9 +14,9 @@ class RecaptchaTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_customizer_hook(): void {
+	public function test_registers_customizer_hook(): void {
 		Actions\expectAdded( 'customize_register' )->once();
 
-		new Recaptcha( [] );
+		self::boot( new Recaptcha( [] ) );
 	}
 }

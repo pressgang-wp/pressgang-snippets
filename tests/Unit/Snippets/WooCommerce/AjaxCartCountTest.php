@@ -12,9 +12,9 @@ use PressGang\Tests\Snippets\Unit\TestCase;
  */
 class AjaxCartCountTest extends TestCase {
 
-	public function test_constructor_registers_fragment_filter(): void {
+	public function test_registers_fragment_filter(): void {
 		Filters\expectAdded( 'woocommerce_add_to_cart_fragments' )->once();
 
-		new AjaxCartCount( [] );
+		self::boot( new AjaxCartCount( [] ) );
 	}
 }

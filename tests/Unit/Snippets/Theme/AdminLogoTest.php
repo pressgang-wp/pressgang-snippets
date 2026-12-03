@@ -6,13 +6,13 @@ use PressGang\Snippets\Theme\AdminLogo;
 use PressGang\Tests\Snippets\Unit\TestCase;
 
 class AdminLogoTest extends TestCase {
-    public function test_constructor_registers_hook(): void {
+    public function test_registers_hook(): void {
         Actions\expectAdded('login_enqueue_scripts')->once();
-        new AdminLogo([]);
+        self::boot( new AdminLogo([]) );
     }
 
     public function test_add_login_logo_outputs_style_when_logo_set(): void {
-        $snippet = new AdminLogo([]);
+        $snippet = self::boot( new AdminLogo([]) );
         Functions\expect('get_theme_mod')->with('logo')->andReturn('https://example.com/logo.png');
         Functions\expect('esc_url')->andReturnFirstArg();
 
@@ -21,7 +21,7 @@ class AdminLogoTest extends TestCase {
     }
 
     public function test_add_login_logo_outputs_nothing_when_no_logo(): void {
-        $snippet = new AdminLogo([]);
+        $snippet = self::boot( new AdminLogo([]) );
         Functions\expect('get_theme_mod')->andReturnUsing(function (string $mod) {
             return '';
         });
@@ -31,7 +31,7 @@ class AdminLogoTest extends TestCase {
     }
 
     public function test_add_login_logo_falls_back_to_svg(): void {
-        $snippet = new AdminLogo([]);
+        $snippet = self::boot( new AdminLogo([]) );
         Functions\expect('get_theme_mod')->andReturnUsing(function (string $mod) {
             return match ($mod) {
                 'logo' => '',

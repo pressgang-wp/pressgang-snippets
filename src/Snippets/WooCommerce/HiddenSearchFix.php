@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\WooCommerce;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -14,13 +15,9 @@ use PressGang\Snippets\SnippetInterface;
 class HiddenSearchFix implements SnippetInterface {
 
 	/**
-	 * Hooks into pre_get_posts to adjust the main search query.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'pre_get_posts', [ $this, 'hidden_product_search_query_fix' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Applies the product_visibility NOT IN tax query on the front-end search.
@@ -29,6 +26,7 @@ class HiddenSearchFix implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'pre_get_posts' )]
 	public function hidden_product_search_query_fix( \WP_Query $query ): void {
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			return;

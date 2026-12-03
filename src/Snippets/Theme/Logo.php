@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,13 +17,9 @@ use PressGang\Snippets\SnippetInterface;
 class Logo implements SnippetInterface {
 
 	/**
-	 * Registers the Customizer image control for the logo.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds a "Logo" Customizer section (if it doesn't exist) with an image
@@ -32,6 +29,7 @@ class Logo implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_logo_section_exists( $wp_customize );
 		$this->add_logo_setting( $wp_customize );

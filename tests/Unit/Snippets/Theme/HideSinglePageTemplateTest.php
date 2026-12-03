@@ -14,17 +14,17 @@ class HideSinglePageTemplateTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_filter(): void {
+	public function test_registers_filter(): void {
 		Filters\expectAdded( 'theme_page_templates' )->once();
 
-		new HideSinglePageTemplate( [] );
+		self::boot( new HideSinglePageTemplate( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_hide_single_page_template_removes_entry(): void {
-		$snippet = new HideSinglePageTemplate( [] );
+		$snippet = self::boot( new HideSinglePageTemplate( [] ) );
 		$result  = $snippet->hide_single_page_template( [
 			'page-templates/single-page.php' => 'Single Page',
 			'page-templates/default.php'     => 'Default',

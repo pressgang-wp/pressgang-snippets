@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\WooCommerce\Api;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,13 +17,12 @@ class BatchItemsLimit implements SnippetInterface {
 	 */
 	public function __construct( array $args ) {
 		$this->batch_size = (int) ( $args['batch_size'] ?? 1000 );
-
-		\add_filter( 'woocommerce_rest_batch_items_limit', [ $this, 'filter_batch_items_limit' ] );
 	}
 
 	/**
 	 * @return int
 	 */
+	#[Filter( 'woocommerce_rest_batch_items_limit' )]
 	public function filter_batch_items_limit(): int {
 		return $this->batch_size;
 	}

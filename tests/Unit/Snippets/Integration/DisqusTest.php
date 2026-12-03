@@ -16,18 +16,18 @@ class DisqusTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Actions\expectAdded( 'customize_register' )->once();
 		Filters\expectAdded( 'comments_template' )->once();
 
-		new Disqus( [] );
+		self::boot( new Disqus( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_render_returns_original_template_when_no_shortname(): void {
-		$snippet = new Disqus( [] );
+		$snippet = self::boot( new Disqus( [] ) );
 
 		Functions\expect( 'get_theme_mod' )
 			->once()
@@ -41,7 +41,7 @@ class DisqusTest extends TestCase {
 	 * @return void
 	 */
 	public function test_render_returns_disqus_template_when_shortname_set(): void {
-		$snippet = new Disqus( [] );
+		$snippet = self::boot( new Disqus( [] ) );
 
 		Functions\expect( 'get_theme_mod' )
 			->once()

@@ -15,17 +15,17 @@ class PasswordProtectionTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_template_include_filter(): void {
+	public function test_registers_template_include_filter(): void {
 		Filters\expectAdded( 'template_include' )->once();
 
-		new PasswordProtection( [] );
+		self::boot( new PasswordProtection( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_returns_original_template_when_no_post(): void {
-		$snippet = new PasswordProtection( [] );
+		$snippet = self::boot( new PasswordProtection( [] ) );
 
 		$GLOBALS['post'] = null;
 
@@ -38,7 +38,7 @@ class PasswordProtectionTest extends TestCase {
 	 * @return void
 	 */
 	public function test_returns_original_template_when_password_not_required(): void {
-		$snippet = new PasswordProtection( [] );
+		$snippet = self::boot( new PasswordProtection( [] ) );
 
 		$post             = \Mockery::mock( '\WP_Post' );
 		$post->ID         = 1;
@@ -59,7 +59,7 @@ class PasswordProtectionTest extends TestCase {
 	 * @return void
 	 */
 	public function test_returns_located_template_when_password_required(): void {
-		$snippet = new PasswordProtection( [] );
+		$snippet = self::boot( new PasswordProtection( [] ) );
 
 		$post             = \Mockery::mock( '\WP_Post' );
 		$post->ID         = 1;
@@ -85,7 +85,7 @@ class PasswordProtectionTest extends TestCase {
 	 * @return void
 	 */
 	public function test_falls_back_to_original_when_no_template_found(): void {
-		$snippet = new PasswordProtection( [] );
+		$snippet = self::boot( new PasswordProtection( [] ) );
 
 		$post             = \Mockery::mock( '\WP_Post' );
 		$post->ID         = 1;

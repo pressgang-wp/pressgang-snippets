@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Acf;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -24,8 +25,7 @@ class ColorPickerThemeSync implements SnippetInterface {
 	private array $custom_colors;
 
 	/**
-	 * Stores any custom colours and hooks into the ACF admin footer to inject
-	 * the colour-picker palette script.
+	 * Stores any custom colours for the colour-picker palette script.
 	 *
 	 * @param array<int, string> $args Flat array of hex colour codes
 	 *     (e.g. ['#ff0000', '#00ff00']). Merged with colours extracted from
@@ -33,8 +33,6 @@ class ColorPickerThemeSync implements SnippetInterface {
 	 */
 	public function __construct( array $args ) {
 		$this->custom_colors = $args;
-
-		\add_action( 'acf/input/admin_footer', [ $this, 'acf_color_palette' ] );
 	}
 
 	/**
@@ -43,6 +41,7 @@ class ColorPickerThemeSync implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'acf/input/admin_footer' )]
 	public function acf_color_palette(): void {
 		$theme_colors = $this->get_theme_colors();
 

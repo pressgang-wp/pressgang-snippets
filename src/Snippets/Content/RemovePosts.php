@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Content;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -15,19 +16,16 @@ use PressGang\Snippets\SnippetInterface;
 class RemovePosts implements SnippetInterface {
 
 	/**
-	 * Hooks into admin_menu to remove the Posts menu page.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'admin_menu', [ $this, 'post_remove' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Removes the Posts menu page from the admin sidebar.
 	 *
 	 * @return void
 	 */
+	#[Action( 'admin_menu' )]
 	public function post_remove(): void {
 		\remove_menu_page( 'edit.php' );
 	}

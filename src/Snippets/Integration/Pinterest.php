@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Integration;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -15,15 +16,9 @@ use PressGang\Snippets\SnippetInterface;
 class Pinterest implements SnippetInterface {
 
 	/**
-	 * Registers the Customizer control and hooks the meta tag output into
-	 * wp_head.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'customizer' ] );
-		\add_action( 'wp_head', [ $this, 'add_meta_tag' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds a "Pinterest" Customizer section with a text field for the
@@ -33,6 +28,7 @@ class Pinterest implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function customizer( \WP_Customize_Manager $wp_customize ): void {
 		if ( ! $wp_customize->get_section( 'pinterest' ) ) {
 			$wp_customize->add_section( 'pinterest', [
@@ -59,6 +55,7 @@ class Pinterest implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function add_meta_tag(): void {
 		$pinterest_verification_id = \sanitize_text_field( \get_theme_mod( 'pinterest_verification_id' ) );
 

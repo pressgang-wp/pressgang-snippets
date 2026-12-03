@@ -2,6 +2,8 @@
 
 namespace PressGang\Snippets\WooCommerce;
 
+use PressGang\Attributes\Action;
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -14,20 +16,16 @@ use PressGang\Snippets\SnippetInterface;
 class Search implements SnippetInterface {
 
 	/**
-	 * Registers filters and actions for WooCommerce search adjustments.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'search_post_types', [ $this, 'search_post_types' ] );
-		\add_action( 'woocommerce_after_shop_loop', [ $this, 'add_search_pagination' ], 5 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Restricts search to WooCommerce products.
 	 *
 	 * @return array<int, string>
 	 */
+	#[Filter( 'search_post_types' )]
 	public function search_post_types(): array {
 		return [ 'product' ];
 	}
@@ -37,6 +35,7 @@ class Search implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'woocommerce_after_shop_loop', priority: 5 )]
 	public function add_search_pagination(): void {
 		if ( ! class_exists( 'WooCommerce' ) || ! \is_search() ) {
 			return;

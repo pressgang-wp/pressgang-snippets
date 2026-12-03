@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Content;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -13,13 +14,9 @@ use PressGang\Snippets\SnippetInterface;
 class InternalLinks implements SnippetInterface {
 
 	/**
-	 * Hooks content filtering to inject internal links.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'the_content', [ $this, 'add_internal_links' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds internal links for taxonomy terms in the content.
@@ -28,6 +25,7 @@ class InternalLinks implements SnippetInterface {
 	 *
 	 * @return string
 	 */
+	#[Filter( 'the_content' )]
 	public function add_internal_links( string $content ): string {
 		$terms = \get_terms();
 		if ( \is_wp_error( $terms ) || empty( $terms ) ) {

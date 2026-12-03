@@ -3,6 +3,8 @@
 
 namespace PressGang\Snippets\Content;
 
+use PressGang\Attributes\Action;
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,17 +18,9 @@ use PressGang\Snippets\SnippetInterface;
 class DuplicatePost implements SnippetInterface {
 
 	/**
-	 * Registers row action links for posts and pages, the admin action handler
-	 * for duplication, and the success admin notice.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args = [] ) {
-		\add_filter( 'post_row_actions', [ $this, 'duplicate_post_link' ], 10, 2 );
-		\add_filter( 'page_row_actions', [ $this, 'duplicate_post_link' ], 10, 2 );
-		\add_action( 'admin_action_duplicate_post_as_draft', [ $this, 'duplicate_post_as_draft' ] );
-		\add_action( 'admin_notices', [ $this, 'duplication_admin_notice' ] );
-	}
+	public function __construct( array $args = [] ) {}
 
 	/**
 	 * Appends a "Duplicate" link to the row actions for a post or page.
@@ -37,6 +31,8 @@ class DuplicatePost implements SnippetInterface {
 	 *
 	 * @return array<string, string> The actions array with the duplicate link added.
 	 */
+	#[Filter( 'post_row_actions' )]
+	#[Filter( 'page_row_actions' )]
 	public function duplicate_post_link( array $actions, \WP_Post $post ): array {
 		if ( ! \current_user_can( 'edit_posts' ) ) {
 			return $actions;
@@ -71,6 +67,7 @@ class DuplicatePost implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'admin_action_duplicate_post_as_draft' )]
 	public function duplicate_post_as_draft(): void {
 		$post_id = $this->get_post_id_from_request();
 		$this->verify_duplicate_nonce();
@@ -88,6 +85,7 @@ class DuplicatePost implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'admin_notices' )]
 	public function duplication_admin_notice(): void {
 		if ( ! $this->should_show_notice() ) {
 			return;

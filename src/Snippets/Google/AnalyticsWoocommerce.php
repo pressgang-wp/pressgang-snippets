@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Google;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 
@@ -17,21 +18,18 @@ use Timber\Timber;
 class AnalyticsWoocommerce implements SnippetInterface {
 
 	/**
-	 * Hooks the tracking script injection into wp_head at an early priority
-	 * so it appears before other head scripts.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'wp_head', [ $this, 'inject_tracking_script' ], - 50 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Outputs the eCommerce tracking script on the WooCommerce order-received
-	 * page via the snippets/google/analytics-ecommerce.twig template.
+	 * page via the snippets/google/analytics-ecommerce.twig template. Hooked
+	 * into wp_head at an early priority so it appears before other head scripts.
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head', priority: -50 )]
 	public function inject_tracking_script(): void {
 		if ( $this->should_track_order() ) {
 			$order_id = $this->get_order_id_from_query();

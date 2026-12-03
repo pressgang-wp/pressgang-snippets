@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Integration;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 
@@ -18,15 +19,9 @@ use Timber\Timber;
 class Tawkto implements SnippetInterface {
 
 	/**
-	 * Registers the Customizer control and hooks the widget render into
-	 * wp_footer at a late priority.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-		\add_action( 'wp_footer', [ $this, 'render' ], 100 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds a "tawk.to" Customizer section with a text field for the
@@ -36,6 +31,7 @@ class Tawkto implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_tawkto_section_exists( $wp_customize );
 		$this->add_tawkto_id_setting( $wp_customize );
@@ -47,6 +43,7 @@ class Tawkto implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_footer', priority: 100 )]
 	public function render(): void {
 		$tawkto_id = $this->get_tawkto_id();
 		if ( ! $tawkto_id ) {

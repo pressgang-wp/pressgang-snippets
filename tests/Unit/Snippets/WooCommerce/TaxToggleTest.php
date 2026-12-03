@@ -45,14 +45,14 @@ class TaxToggleTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_filters(): void {
+	public function test_registers_filters(): void {
 		$this->stub_get_option();
 
 		Filters\expectAdded( 'timber/twig' )->once();
 		Filters\expectAdded( 'option_woocommerce_tax_display_shop' )->once();
 		Filters\expectAdded( 'option_woocommerce_tax_display_cart' )->once();
 
-		new TaxToggle( [] );
+		self::boot( new TaxToggle( [] ) );
 	}
 
 	/**
@@ -61,7 +61,7 @@ class TaxToggleTest extends TestCase {
 	public function test_add_to_twig_registers_function(): void {
 		$this->stub_get_option();
 
-		$snippet = new TaxToggle( [] );
+		$snippet = self::boot( new TaxToggle( [] ) );
 		$twig = $this->createMock( Environment::class );
 
 		$twig->expects( $this->once() )->method( 'addFunction' );

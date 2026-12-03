@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\WooCommerce;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -15,13 +16,9 @@ use PressGang\Snippets\SnippetInterface;
 class DequeueSelectWoo implements SnippetInterface {
 
 	/**
-	 * Hooks into the woocommerce_enqueue_styles filter.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'woocommerce_enqueue_styles', [ $this, 'dequeue_select_woo' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Dequeues and deregisters both 'select2' and 'selectWoo' stylesheets.
@@ -32,6 +29,7 @@ class DequeueSelectWoo implements SnippetInterface {
 	 *
 	 * @return array<string, array<string, mixed>> The unmodified styles array.
 	 */
+	#[Filter( 'woocommerce_enqueue_styles' )]
 	public function dequeue_select_woo( array $enqueue_styles = [] ): array {
 		\wp_dequeue_style( 'select2' );
 		\wp_deregister_style( 'select2' );

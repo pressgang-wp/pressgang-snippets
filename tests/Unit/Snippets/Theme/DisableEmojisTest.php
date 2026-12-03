@@ -16,19 +16,19 @@ class DisableEmojisTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Actions\expectAdded( 'init' )->once();
 		Filters\expectAdded( 'tiny_mce_plugins' )->once();
 		Filters\expectAdded( 'wp_resource_hints' )->once();
 
-		new DisableEmojis( [] );
+		self::boot( new DisableEmojis( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_disable_emojis_removes_actions_and_filters(): void {
-		$snippet = new DisableEmojis( [] );
+		$snippet = self::boot( new DisableEmojis( [] ) );
 
 		Functions\expect( 'remove_action' )
 			->times( 4 );
@@ -43,7 +43,7 @@ class DisableEmojisTest extends TestCase {
 	 * @return void
 	 */
 	public function test_disable_emojis_tinymce_removes_wpemoji_plugin(): void {
-		$snippet = new DisableEmojis( [] );
+		$snippet = self::boot( new DisableEmojis( [] ) );
 
 		$result = $snippet->disable_emojis_tinymce( [ 'wordcount', 'wpemoji', 'paste' ] );
 
@@ -56,7 +56,7 @@ class DisableEmojisTest extends TestCase {
 	 * @return void
 	 */
 	public function test_disable_emojis_tinymce_returns_empty_array_for_non_array(): void {
-		$snippet = new DisableEmojis( [] );
+		$snippet = self::boot( new DisableEmojis( [] ) );
 
 		$result = $snippet->disable_emojis_tinymce( 'not-an-array' );
 
@@ -67,7 +67,7 @@ class DisableEmojisTest extends TestCase {
 	 * @return void
 	 */
 	public function test_remove_dns_prefetch_removes_emoji_url(): void {
-		$snippet = new DisableEmojis( [] );
+		$snippet = self::boot( new DisableEmojis( [] ) );
 
 		$emoji_url = 'https://s.w.org/images/core/emoji/2/svg/';
 
@@ -88,7 +88,7 @@ class DisableEmojisTest extends TestCase {
 	 * @return void
 	 */
 	public function test_remove_dns_prefetch_ignores_non_dns_prefetch_hints(): void {
-		$snippet = new DisableEmojis( [] );
+		$snippet = self::boot( new DisableEmojis( [] ) );
 
 		$emoji_url = 'https://s.w.org/images/core/emoji/2/svg/';
 		$urls      = [ 'https://example.com', $emoji_url ];

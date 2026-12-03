@@ -15,17 +15,17 @@ class RemovePostsTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_admin_menu_hook(): void {
+	public function test_registers_admin_menu_hook(): void {
 		Actions\expectAdded( 'admin_menu' )->once();
 
-		new RemovePosts( [] );
+		self::boot( new RemovePosts( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_post_remove_calls_remove_menu_page(): void {
-		$snippet = new RemovePosts( [] );
+		$snippet = self::boot( new RemovePosts( [] ) );
 
 		Functions\expect( 'remove_menu_page' )
 			->once()

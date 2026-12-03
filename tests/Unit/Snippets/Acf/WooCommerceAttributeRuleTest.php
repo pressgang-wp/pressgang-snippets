@@ -15,19 +15,19 @@ class WooCommerceAttributeRuleTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_filters(): void {
+	public function test_registers_filters(): void {
 		Filters\expectAdded( 'acf/location/rule_types' )->once();
 		Filters\expectAdded( 'acf/location/rule_values/wc_prod_attr' )->once();
 		Filters\expectAdded( 'acf/location/rule_match/wc_prod_attr' )->once();
 
-		new WooCommerceAttributeRule( [] );
+		self::boot( new WooCommerceAttributeRule( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_add_attribute_to_acf_adds_choice(): void {
-		$snippet = new WooCommerceAttributeRule( [] );
+		$snippet = self::boot( new WooCommerceAttributeRule( [] ) );
 		$choices = [ 'Other' => [] ];
 
 		Functions\expect( '__' )
@@ -44,7 +44,7 @@ class WooCommerceAttributeRuleTest extends TestCase {
 	 * @return void
 	 */
 	public function test_match_acf_rules_compares_taxonomy(): void {
-		$snippet = new WooCommerceAttributeRule( [] );
+		$snippet = self::boot( new WooCommerceAttributeRule( [] ) );
 
 		$rule = [
 			'operator' => '==',

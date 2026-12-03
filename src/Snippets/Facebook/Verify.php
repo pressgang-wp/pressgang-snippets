@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Facebook;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -19,15 +20,9 @@ class Verify implements SnippetInterface {
 	private const SECTION_ID = 'facebook';
 
 	/**
-	 * Registers the Customizer setting for the verification code and hooks
-	 * the meta tag output into wp_head.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args = [] ) {
-		\add_action( 'customize_register', [ $this, 'customizer' ] );
-		\add_action( 'wp_head', [ $this, 'add_meta_tag' ] );
-	}
+	public function __construct( array $args = [] ) {}
 
 	/**
 	 * Adds a text field for the Facebook domain verification code to the
@@ -37,6 +32,7 @@ class Verify implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function customizer( \WP_Customize_Manager $wp_customize ): void {
 		if ( ! $wp_customize->get_section( self::SECTION_ID ) ) {
 			$wp_customize->add_section( self::SECTION_ID, [
@@ -69,6 +65,7 @@ class Verify implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function add_meta_tag(): void {
 		$verification_code = \get_theme_mod( self::OPTION_NAME );
 

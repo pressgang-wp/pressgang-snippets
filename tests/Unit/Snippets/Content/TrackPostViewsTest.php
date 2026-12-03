@@ -28,7 +28,7 @@ class TrackPostViewsTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Actions\expectAdded( 'wp_head' )->twice();
 		Actions\expectAdded( 'the_post' )->once();
 
@@ -36,7 +36,7 @@ class TrackPostViewsTest extends TestCase {
 			->once()
 			->with( 'wp_head', 'adjacent_posts_rel_link_wp_head', 10 );
 
-		new TrackPostViews( [] );
+		self::boot( new TrackPostViews( [] ) );
 	}
 
 	/**
@@ -45,7 +45,7 @@ class TrackPostViewsTest extends TestCase {
 	public function test_add_views_to_post_sets_views_property(): void {
 		Functions\when( 'remove_action' )->justReturn( null );
 
-		$snippet = new TrackPostViews( [] );
+		$snippet = self::boot( new TrackPostViews( [] ) );
 
 		Functions\expect( 'get_post_meta' )
 			->once()
@@ -82,7 +82,7 @@ class TrackPostViewsTest extends TestCase {
 	public function test_cache_breaker_outputs_when_single(): void {
 		Functions\when( 'remove_action' )->justReturn( null );
 
-		$snippet = new TrackPostViews( [] );
+		$snippet = self::boot( new TrackPostViews( [] ) );
 
 		Functions\expect( 'is_single' )
 			->once()

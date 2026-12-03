@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -58,8 +59,9 @@ class RemoveDefaultPresets implements SnippetInterface {
 	protected ?array $presets;
 
 	/**
-	 * Hooks the removal into the default global styles data, which is the last
-	 * point at which core's presets can be edited before the stylesheet is built.
+	 * Stores which preset groups to remove. The removal runs on the default
+	 * global styles data, which is the last point at which core's presets can be
+	 * edited before the stylesheet is built.
 	 *
 	 * @param array $args {
 	 *     @type array<int, string> $presets Optional. Preset groups to remove, as
@@ -72,8 +74,6 @@ class RemoveDefaultPresets implements SnippetInterface {
 	 */
 	public function __construct( array $args ) {
 		$this->presets = isset( $args['presets'] ) ? (array) $args['presets'] : null;
-
-		\add_filter( 'wp_theme_json_data_default', [ $this, 'remove_default_presets' ] );
 	}
 
 	/**
@@ -88,6 +88,7 @@ class RemoveDefaultPresets implements SnippetInterface {
 	 * @return \WP_Theme_JSON_Data The data with the configured presets removed, or
 	 *                             the original object when there is nothing to remove.
 	 */
+	#[Filter( 'wp_theme_json_data_default' )]
 	public function remove_default_presets( \WP_Theme_JSON_Data $theme_json ): \WP_Theme_JSON_Data {
 		$presets = $this->presets ?? $this->get_disabled_presets();
 

@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Facebook;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 
@@ -18,16 +19,9 @@ use Timber\Timber;
 class Pixel implements SnippetInterface {
 
 	/**
-	 * Registers Customizer controls for the Facebook Pixel ID and a
-	 * logged-in-user tracking toggle, and hooks the tracking script into
-	 * wp_head.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-		\add_action( 'wp_head', [ $this, 'script' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds the Facebook Pixel ID setting and a "track logged-in users"
@@ -37,6 +31,7 @@ class Pixel implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_facebook_section_exists( $wp_customize );
 		$this->add_pixel_id_setting( $wp_customize );
@@ -50,6 +45,7 @@ class Pixel implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function script(): void {
 		if ( ! $this->should_render_for_current_user() ) {
 			return;

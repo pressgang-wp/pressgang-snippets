@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Content;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -27,8 +28,7 @@ class PasswordProtection implements SnippetInterface {
 	private array $templates;
 
 	/**
-	 * Stores the template configuration and hooks into template_include at
-	 * a late priority so it runs after most other template filters.
+	 * Merges the template configuration with the defaults.
 	 *
 	 * @param array<string, string> $args Optional template overrides. Supported
 	 *     keys: 'general' (default template), 'post_type_specific' (sprintf
@@ -41,8 +41,6 @@ class PasswordProtection implements SnippetInterface {
 		];
 
 		$this->templates = array_merge( $default_templates, $args );
-
-		\add_filter( 'template_include', [ $this, 'get_password_protected_template' ], 99 );
 	}
 
 	/**
@@ -54,6 +52,7 @@ class PasswordProtection implements SnippetInterface {
 	 *
 	 * @return string The resolved template path.
 	 */
+	#[Filter( 'template_include', priority: 99 )]
 	public function get_password_protected_template( string $template ): string {
 		global $post;
 

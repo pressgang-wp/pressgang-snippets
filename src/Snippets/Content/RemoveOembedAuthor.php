@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Content;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,13 +17,9 @@ use PressGang\Snippets\SnippetInterface;
 class RemoveOembedAuthor implements SnippetInterface {
 
 	/**
-	 * Hooks the oembed_response_data filter.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'oembed_response_data', [ $this, 'disable_embeds_filter_oembed_response_data' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Removes the author_url and author_name keys from the oEmbed response.
@@ -31,6 +28,7 @@ class RemoveOembedAuthor implements SnippetInterface {
 	 *
 	 * @return array<string, mixed> The filtered response with author details removed.
 	 */
+	#[Filter( 'oembed_response_data' )]
 	public function disable_embeds_filter_oembed_response_data( array $data ): array {
 		unset( $data['author_url'], $data['author_name'] );
 

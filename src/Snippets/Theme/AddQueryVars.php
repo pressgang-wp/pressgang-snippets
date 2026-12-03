@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -23,8 +24,7 @@ class AddQueryVars implements SnippetInterface {
 	protected array $query_vars;
 
 	/**
-	 * Stores the requested query variable names and hooks into the 'query_vars'
-	 * filter to register them.
+	 * Stores the requested query variable names.
 	 *
 	 * @param array<int, string> $args Flat array of query variable names to
 	 *     register (e.g. ['colour', 'size']).
@@ -33,7 +33,6 @@ class AddQueryVars implements SnippetInterface {
 	 */
 	public function __construct( array $args ) {
 		$this->query_vars = $args;
-		\add_filter( 'query_vars', [ $this, 'add_query_vars' ] );
 	}
 
 	/**
@@ -44,6 +43,7 @@ class AddQueryVars implements SnippetInterface {
 	 *
 	 * @return array<int, string> The expanded list including custom variables.
 	 */
+	#[Filter( 'query_vars' )]
 	public function add_query_vars( array $vars ): array {
 		return array_merge( $vars, $this->query_vars );
 	}

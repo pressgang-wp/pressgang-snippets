@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -25,8 +26,7 @@ class TinyMceBlockFormats implements SnippetInterface {
 	protected array $block_formats;
 
 	/**
-	 * Merges provided formats with defaults and hooks into
-	 * tiny_mce_before_init.
+	 * Merges provided formats with defaults.
 	 *
 	 * @param array<string, string> $args Label => tag pairs to add or override.
 	 */
@@ -39,8 +39,6 @@ class TinyMceBlockFormats implements SnippetInterface {
 		];
 
 		$this->block_formats = \wp_parse_args( $args, $defaults );
-
-		\add_filter( 'tiny_mce_before_init', [ $this, 'customize_block_formats' ] );
 	}
 
 	/**
@@ -50,6 +48,7 @@ class TinyMceBlockFormats implements SnippetInterface {
 	 *
 	 * @return array<string, mixed> The modified configuration.
 	 */
+	#[Filter( 'tiny_mce_before_init' )]
 	public function customize_block_formats( array $in ): array {
 		$formats = array_map(
 			fn( string $tag, string $label ) => "{$label}={$tag}",

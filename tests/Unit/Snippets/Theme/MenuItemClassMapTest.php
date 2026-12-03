@@ -14,17 +14,17 @@ class MenuItemClassMapTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_classmap_filter(): void {
+	public function test_registers_classmap_filter(): void {
 		Filters\expectAdded( 'timber/menuitem/classmap' )->once();
 
-		new MenuItemClassMap( [ 'primary' => 'MyTheme\Models\MainMenuItem' ] );
+		self::boot( new MenuItemClassMap( [ 'primary' => 'MyTheme\Models\MainMenuItem' ] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_configured_locations_merge_into_classmap(): void {
-		$snippet = new MenuItemClassMap( [ 'primary' => 'MyTheme\Models\MainMenuItem' ] );
+		$snippet = self::boot( new MenuItemClassMap( [ 'primary' => 'MyTheme\Models\MainMenuItem' ] ) );
 
 		$classmap = $snippet->add_menu_item_classes( [ 'footer' => 'Existing\FooterItem' ] );
 
@@ -36,7 +36,7 @@ class MenuItemClassMapTest extends TestCase {
 	 * @return void
 	 */
 	public function test_configured_location_overrides_existing_entry(): void {
-		$snippet = new MenuItemClassMap( [ 'primary' => 'MyTheme\Models\MainMenuItem' ] );
+		$snippet = self::boot( new MenuItemClassMap( [ 'primary' => 'MyTheme\Models\MainMenuItem' ] ) );
 
 		$classmap = $snippet->add_menu_item_classes( [ 'primary' => 'Timber\MenuItem' ] );
 

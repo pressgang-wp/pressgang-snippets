@@ -15,10 +15,10 @@ class AdminTaxonomyFilterTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hook(): void {
+	public function test_registers_hook(): void {
 		Actions\expectAdded( 'restrict_manage_posts' )->once();
 
-		new AdminTaxonomyFilter( [] );
+		self::boot( new AdminTaxonomyFilter( [] ) );
 	}
 
 	/**
@@ -27,7 +27,7 @@ class AdminTaxonomyFilterTest extends TestCase {
 	public function test_admin_taxonomy_filter_outputs_selects(): void {
 		$this->stubEscapeFunctions();
 
-		$snippet = new AdminTaxonomyFilter( [] );
+		$snippet = self::boot( new AdminTaxonomyFilter( [] ) );
 
 		$taxonomy = (object) [
 			'name'   => 'genre',

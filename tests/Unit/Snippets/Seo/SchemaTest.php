@@ -14,9 +14,9 @@ class SchemaTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Actions\expectAdded( 'wp_head' )->times( 8 );
 
-		new Schema( [] );
+		self::boot( new Schema( [] ) );
 	}
 }

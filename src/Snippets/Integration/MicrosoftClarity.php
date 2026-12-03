@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Integration;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 
@@ -24,15 +25,11 @@ class MicrosoftClarity implements SnippetInterface {
 	private bool $consented;
 
 	/**
-	 * Registers Customizer controls for Clarity and hooks the tracking script
-	 * into wp_head.
+	 * Resolves the visitor's cookie consent.
 	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
 	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-		\add_action( 'wp_head', [ $this, 'script' ] );
-
 		$this->consented = $this->resolve_cookie_consent();
 	}
 
@@ -44,6 +41,7 @@ class MicrosoftClarity implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_microsoft_section_exists( $wp_customize );
 		$this->add_clarity_id_setting( $wp_customize );
@@ -57,6 +55,7 @@ class MicrosoftClarity implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function script(): void {
 		if ( ! $this->should_render_for_current_user() || ! $this->has_consent() ) {
 			return;

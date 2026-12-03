@@ -14,11 +14,11 @@ class WysiwygStylesTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_filters(): void {
+	public function test_registers_filters(): void {
 		Filters\expectAdded( 'mce_buttons_2' )->once();
 		Filters\expectAdded( 'tiny_mce_before_init' )->once();
 
-		new WysiwygStyles( [ 'styles' => [] ] );
+		self::boot( new WysiwygStyles( [ 'styles' => [] ] ) );
 	}
 
 	/**
@@ -33,7 +33,7 @@ class WysiwygStylesTest extends TestCase {
 			],
 		];
 
-		$snippet = new WysiwygStyles( [ 'styles' => $styles ] );
+		$snippet = self::boot( new WysiwygStyles( [ 'styles' => $styles ] ) );
 		$result = $snippet->show_custom_styles_dropdown( [] );
 
 		$this->assertTrue( $result['style_formats_merge'] );

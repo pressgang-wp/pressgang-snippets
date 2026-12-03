@@ -12,14 +12,14 @@ use PressGang\Tests\Snippets\Unit\TestCase;
  */
 class DisableBreadcrumbsTest extends TestCase {
 
-	public function test_constructor_registers_template_redirect_hook(): void {
+	public function test_registers_template_redirect_hook(): void {
 		Actions\expectAdded( 'template_redirect' )->once();
 
-		new DisableBreadcrumbs( [] );
+		self::boot( new DisableBreadcrumbs( [] ) );
 	}
 
 	public function test_remove_breadcrumbs_removes_woocommerce_breadcrumb_action(): void {
-		$snippet = new DisableBreadcrumbs( [] );
+		$snippet = self::boot( new DisableBreadcrumbs( [] ) );
 
 		Functions\expect( 'remove_action' )
 			->once()

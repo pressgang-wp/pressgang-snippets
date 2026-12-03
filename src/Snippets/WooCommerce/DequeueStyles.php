@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\WooCommerce;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -14,13 +15,9 @@ use PressGang\Snippets\SnippetInterface;
 class DequeueStyles implements SnippetInterface {
 
 	/**
-	 * Hooks into the woocommerce_enqueue_styles filter.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'woocommerce_enqueue_styles', [ $this, 'dequeue_styles' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Removes the woocommerce-general, woocommerce-layout, and
@@ -30,6 +27,7 @@ class DequeueStyles implements SnippetInterface {
 	 *
 	 * @return array<string, array<string, mixed>> The filtered styles array.
 	 */
+	#[Filter( 'woocommerce_enqueue_styles' )]
 	public function dequeue_styles( array $enqueue_styles ): array {
 		unset(
 			$enqueue_styles['woocommerce-general'],

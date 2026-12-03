@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Seo;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -40,15 +41,13 @@ class Sitemap implements SnippetInterface {
 	private string $priority;
 
 	/**
-	 * Initialises configuration and hooks into save_post to regenerate the
-	 * sitemap whenever content is saved.
+	 * Initialises configuration.
 	 *
 	 * @param array{change_frequency?: string, priority?: string} $args
 	 *     Optional overrides for default change frequency and priority.
 	 */
 	public function __construct( array $args = [] ) {
 		$this->initialize_config( $args );
-		\add_action( 'save_post', [ $this, 'create_sitemap' ], 10, 3 );
 
 		if ( \is_multisite() ) {
 			// TODO - Implement or fix the redirect manually
@@ -81,6 +80,7 @@ class Sitemap implements SnippetInterface {
 	 * @param \WP_Post $post Post object.
 	 * @param bool $update Whether this is an existing post being updated.
 	 */
+	#[Action( 'save_post' )]
 	public function create_sitemap( int $post_id, \WP_Post $post, bool $update ): void {
 		$this->write_sitemap( $this->build_sitemap_payload() );
 	}

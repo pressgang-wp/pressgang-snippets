@@ -15,17 +15,17 @@ class BreadcrumbTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_twig_filter(): void {
+	public function test_registers_twig_filter(): void {
 		Filters\expectAdded( 'timber/twig' )->once();
 
-		new Breadcrumb( [] );
+		self::boot( new Breadcrumb( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_add_to_twig_adds_breadcrumb_function(): void {
-		$snippet = new Breadcrumb( [] );
+		$snippet = self::boot( new Breadcrumb( [] ) );
 
 		$twig = \Mockery::mock( \Twig\Environment::class );
 		$twig->shouldReceive( 'addFunction' )
@@ -43,7 +43,7 @@ class BreadcrumbTest extends TestCase {
 	 * @return void
 	 */
 	public function test_generate_links_returns_empty_for_front_page(): void {
-		$snippet = new Breadcrumb( [] );
+		$snippet = self::boot( new Breadcrumb( [] ) );
 
 		Functions\expect( 'is_front_page' )->once()->andReturn( true );
 
@@ -56,7 +56,7 @@ class BreadcrumbTest extends TestCase {
 	 * @return void
 	 */
 	public function test_generate_links_builds_home_and_page_breadcrumbs(): void {
-		$snippet = new Breadcrumb( [] );
+		$snippet = self::boot( new Breadcrumb( [] ) );
 
 		Functions\expect( 'is_front_page' )->once()->andReturn( false );
 
@@ -111,7 +111,7 @@ class BreadcrumbTest extends TestCase {
 	 * @return void
 	 */
 	public function test_generate_links_omits_home_when_disabled(): void {
-		$snippet = new Breadcrumb( [ 'home' => false ] );
+		$snippet = self::boot( new Breadcrumb( [ 'home' => false ] ) );
 
 		Functions\expect( 'is_front_page' )->once()->andReturn( false );
 		Functions\expect( '_x' )->never();
@@ -147,7 +147,7 @@ class BreadcrumbTest extends TestCase {
 	 * @return void
 	 */
 	public function test_post_type_page_replaces_archive_link_with_its_ancestors(): void {
-		$snippet = new Breadcrumb( [ 'post_type_pages' => [ 'person' => 'about/people' ] ] );
+		$snippet = self::boot( new Breadcrumb( [ 'post_type_pages' => [ 'person' => 'about/people' ] ] ) );
 
 		$about              = \Mockery::mock( '\WP_Post' );
 		$about->ID          = 1;

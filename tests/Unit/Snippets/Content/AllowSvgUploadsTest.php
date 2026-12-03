@@ -34,14 +34,14 @@ class AllowSvgUploadsTest extends TestCase {
 		Filters\expectAdded( 'wp_handle_upload_prefilter' )->once();
 		Filters\expectAdded( 'wp_handle_sideload_prefilter' )->once();
 
-		new AllowSvgUploads( [] );
+		self::boot( new AllowSvgUploads( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_svg_mime_is_added(): void {
-		$mimes = ( new AllowSvgUploads( [] ) )->allow_svg( [ 'jpg|jpeg' => 'image/jpeg' ] );
+		$mimes = ( self::boot( new AllowSvgUploads( [] ) ) )->allow_svg( [ 'jpg|jpeg' => 'image/jpeg' ] );
 
 		self::assertSame( 'image/svg+xml', $mimes['svg'] );
 		self::assertSame( 'image/jpeg', $mimes['jpg|jpeg'] );
@@ -51,7 +51,7 @@ class AllowSvgUploadsTest extends TestCase {
 	 * @return void
 	 */
 	public function test_unrecognised_svg_type_is_accepted(): void {
-		$snippet = new AllowSvgUploads( [] );
+		$snippet = self::boot( new AllowSvgUploads( [] ) );
 		$unknown = [ 'ext' => false, 'type' => false, 'proper_filename' => false ];
 
 		$data = $snippet->check_svg( $unknown, '/tmp/x', 'logo.SVG' );
@@ -71,7 +71,7 @@ class AllowSvgUploadsTest extends TestCase {
 			. '<image xlink:href="https://example.com/track.png" width="1" height="1"/>'
 			. '</svg>' );
 
-		$result = ( new AllowSvgUploads( [] ) )->sanitize_upload( $file );
+		$result = ( self::boot( new AllowSvgUploads( [] ) ) )->sanitize_upload( $file );
 		$clean  = file_get_contents( $file['tmp_name'] );
 
 		self::assertSame( 0, $result['error'] );
@@ -88,7 +88,7 @@ class AllowSvgUploadsTest extends TestCase {
 		Functions\stubTranslationFunctions();
 		$file = $this->upload( 'broken.svg', 'not xml at all <' );
 
-		$result = ( new AllowSvgUploads( [] ) )->sanitize_upload( $file );
+		$result = ( self::boot( new AllowSvgUploads( [] ) ) )->sanitize_upload( $file );
 
 		self::assertIsString( $result['error'] );
 		self::assertNotEmpty( $result['error'] );
@@ -100,7 +100,7 @@ class AllowSvgUploadsTest extends TestCase {
 	public function test_other_uploads_are_left_alone(): void {
 		$file = $this->upload( 'photo.jpg', '<script>not an svg</script>' );
 
-		self::assertSame( $file, ( new AllowSvgUploads( [] ) )->sanitize_upload( $file ) );
+		self::assertSame( $file, ( self::boot( new AllowSvgUploads( [] ) ) )->sanitize_upload( $file ) );
 		self::assertSame( '<script>not an svg</script>', file_get_contents( $file['tmp_name'] ) );
 	}
 

@@ -3,6 +3,8 @@
 
 namespace PressGang\Snippets\Integration;
 
+use PressGang\Attributes\Action;
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 use Twig\Environment;
@@ -21,16 +23,9 @@ class Trustpilot implements SnippetInterface {
 	private const SCRIPT_ENQUEUE_KEY = 'trustpilot-pressgang-snippet';
 
 	/**
-	 * Registers Customizer controls, enqueues the Trustpilot script, and
-	 * adds the trustpilot_mini Twig function.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'customizer' ] );
-		\add_action( 'wp_enqueue_scripts', [ $this, 'register_scripts' ] );
-		\add_filter( 'timber/twig', [ $this, 'add_to_twig' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds a "Trustpilot" Customizer section with fields for Business ID,
@@ -40,6 +35,7 @@ class Trustpilot implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_section( $wp_customize );
 		$this->add_business_id_setting( $wp_customize );
@@ -52,6 +48,7 @@ class Trustpilot implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_enqueue_scripts' )]
 	public function register_scripts(): void {
 		\wp_register_script(
 			self::SCRIPT_ENQUEUE_KEY,
@@ -71,6 +68,7 @@ class Trustpilot implements SnippetInterface {
 	 *
 	 * @return Environment The modified Twig environment.
 	 */
+	#[Filter( 'timber/twig' )]
 	public function add_to_twig( Environment $twig ): Environment {
 		$twig->addFunction( new TwigFunction( 'trustpilot_mini', [ $this, 'render_mini_widget' ] ) );
 

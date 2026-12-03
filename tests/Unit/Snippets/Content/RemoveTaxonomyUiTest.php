@@ -15,10 +15,10 @@ class RemoveTaxonomyUiTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_admin_menu_hook(): void {
+	public function test_registers_admin_menu_hook(): void {
 		Actions\expectAdded( 'admin_menu' )->once();
 
-		new RemoveTaxonomyUi( [] );
+		self::boot( new RemoveTaxonomyUi( [] ) );
 	}
 
 	/**
@@ -31,7 +31,7 @@ class RemoveTaxonomyUiTest extends TestCase {
 		Functions\expect( 'remove_meta_box' )
 			->times( 4 ); // tagsdiv/{tax}div x normal/side contexts
 
-		( new RemoveTaxonomyUi( [] ) )->remove_taxonomy_ui();
+		( self::boot( new RemoveTaxonomyUi( [] ) ) )->remove_taxonomy_ui();
 	}
 
 	/**
@@ -45,6 +45,6 @@ class RemoveTaxonomyUiTest extends TestCase {
 			->times( 4 )
 			->with( \Mockery::type( 'string' ), 'event', \Mockery::type( 'string' ) );
 
-		( new RemoveTaxonomyUi( [ 'taxonomy' => 'event_type', 'post_type' => 'event' ] ) )->remove_taxonomy_ui();
+		( self::boot( new RemoveTaxonomyUi( [ 'taxonomy' => 'event_type', 'post_type' => 'event' ] ) ) )->remove_taxonomy_ui();
 	}
 }

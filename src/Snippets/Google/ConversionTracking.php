@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Google;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 use Timber\Timber;
 
@@ -19,15 +20,9 @@ use Timber\Timber;
 class ConversionTracking implements SnippetInterface {
 
 	/**
-	 * Registers Customizer controls for the Google AdWords ID and conversion
-	 * label, and hooks the tracking script into wp_head.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-		\add_action( 'wp_head', [ $this, 'add_tracking' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds settings for the Google AdWords ID and conversion label to the
@@ -37,6 +32,7 @@ class ConversionTracking implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_google_section_exists( $wp_customize );
 		$this->add_adwords_id_setting( $wp_customize );
@@ -50,6 +46,7 @@ class ConversionTracking implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function add_tracking(): void {
 		$google_adwords_id = $this->get_adwords_id();
 		if ( ! $google_adwords_id ) {

@@ -30,11 +30,11 @@ class TawktoTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Actions\expectAdded( 'customize_register' )->once();
 		Actions\expectAdded( 'wp_footer' )->once();
 
-		new Tawkto( [] );
+		self::boot( new Tawkto( [] ) );
 	}
 
 	/**

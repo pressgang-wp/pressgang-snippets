@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -20,15 +21,9 @@ use PressGang\Snippets\SnippetInterface;
 class LogoSvg implements SnippetInterface {
 
 	/**
-	 * Registers the Customizer SVG upload control and hooks into
-	 * customize_save_after to store the raw SVG content.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-		\add_action( 'customize_save_after', [ $this, 'save_logo_svg_raw_content' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds an SVG image upload control to the Customizer under the "Logo"
@@ -38,6 +33,7 @@ class LogoSvg implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_logo_section_exists( $wp_customize );
 		$this->add_logo_svg_setting( $wp_customize );
@@ -49,6 +45,7 @@ class LogoSvg implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_save_after' )]
 	public function save_logo_svg_raw_content(): void {
 		$logo_svg_content = $this->fetch_logo_svg_raw_content();
 

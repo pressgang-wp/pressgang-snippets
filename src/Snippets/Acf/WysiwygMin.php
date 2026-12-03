@@ -3,6 +3,8 @@
 
 namespace PressGang\Snippets\Acf;
 
+use PressGang\Attributes\Action;
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -27,8 +29,7 @@ class WysiwygMin implements SnippetInterface {
 	protected array $toolbars = [ 'Minimal' => [ 'bold', 'italic', 'underline' ] ];
 
 	/**
-	 * Registers ACF filters and actions to add custom toolbars and a height
-	 * setting to WYSIWYG fields.
+	 * Stores any custom toolbar definitions.
 	 *
 	 * @param array<string, array<int, string>> $args Optional. Supports:
 	 *     - 'toolbars': array<string, array<int, string>> — custom toolbar
@@ -36,14 +37,9 @@ class WysiwygMin implements SnippetInterface {
 	 *       toolbar if provided.
 	 */
 	public function __construct( array $args ) {
-
 		if ( ! empty( $args['toolbars'] ) ) {
 			$this->toolbars = $args['toolbars'];
 		}
-
-		\add_filter( 'acf/fields/wysiwyg/toolbars', [ $this, 'toolbars' ] );
-		\add_action( 'acf/render_field_settings/type=wysiwyg', [ $this, 'wysiwyg_render_field_settings' ], 10, 1 );
-		\add_action( 'acf/render_field/type=wysiwyg', [ $this, 'wysiwyg_render_field' ], 10, 1 );
 	}
 
 	/**
@@ -53,6 +49,7 @@ class WysiwygMin implements SnippetInterface {
 	 *
 	 * @return array<string, array<int, array<int, string>>> Modified toolbars with custom entries added.
 	 */
+	#[Filter( 'acf/fields/wysiwyg/toolbars' )]
 	public function toolbars( array $toolbars ): array {
 		foreach ( $this->toolbars as $toolbar_name => $buttons ) {
 			$toolbars[ $toolbar_name ]    = [];
@@ -70,6 +67,7 @@ class WysiwygMin implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'acf/render_field_settings/type=wysiwyg' )]
 	public function wysiwyg_render_field_settings( array $field ): void {
 		\acf_render_field_setting( $field, [
 			'label'        => \__( "Height of Editor", THEMENAME ),
@@ -88,6 +86,7 @@ class WysiwygMin implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'acf/render_field/type=wysiwyg' )]
 	public function wysiwyg_render_field( array $field ): void {
 		if ( ! empty( $field['wysiwyg_height'] ) ) {
 			$field_class = '.acf-' . str_replace( '_', '-', \esc_attr( $field['key'] ) );

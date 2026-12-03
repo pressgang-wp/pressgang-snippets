@@ -54,19 +54,19 @@ class RemoveDefaultPresetsTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_default_global_styles_filter(): void {
+	public function test_registers_default_global_styles_filter(): void {
 		Filters\expectAdded( 'wp_theme_json_data_default' )
 			->once()
 			->with( \Mockery::type( 'array' ) );
 
-		new RemoveDefaultPresets( [] );
+		self::boot( new RemoveDefaultPresets( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_explicit_presets_arg_removes_only_those_groups(): void {
-		$snippet = new RemoveDefaultPresets( [ 'presets' => [ 'color.palette' ] ] );
+		$snippet = self::boot( new RemoveDefaultPresets( [ 'presets' => [ 'color.palette' ] ] ) );
 
 		$settings = $snippet->remove_default_presets( $this->default_data() )->get_data()['settings'];
 
@@ -81,7 +81,7 @@ class RemoveDefaultPresetsTest extends TestCase {
 	public function test_presets_are_derived_from_theme_json_opt_outs(): void {
 		$this->stub_theme_directories();
 
-		$snippet = new RemoveDefaultPresets( [] );
+		$snippet = self::boot( new RemoveDefaultPresets( [] ) );
 
 		$settings = $snippet->remove_default_presets( $this->default_data() )->get_data()['settings'];
 
@@ -102,7 +102,7 @@ class RemoveDefaultPresetsTest extends TestCase {
 	 * @return void
 	 */
 	public function test_removing_spacing_sizes_also_removes_the_generating_scale(): void {
-		$snippet = new RemoveDefaultPresets( [ 'presets' => [ 'spacing.spacingSizes' ] ] );
+		$snippet = self::boot( new RemoveDefaultPresets( [ 'presets' => [ 'spacing.spacingSizes' ] ] ) );
 
 		$settings = $snippet->remove_default_presets( $this->default_data() )->get_data()['settings'];
 
@@ -117,7 +117,7 @@ class RemoveDefaultPresetsTest extends TestCase {
 		Functions\when( 'get_template_directory' )->justReturn( __DIR__ . '/fixtures/missing-theme' );
 		Functions\when( 'get_stylesheet_directory' )->justReturn( __DIR__ . '/fixtures/missing-theme' );
 
-		$snippet = new RemoveDefaultPresets( [] );
+		$snippet = self::boot( new RemoveDefaultPresets( [] ) );
 		$data    = $this->default_data();
 
 		$this->assertSame( $data, $snippet->remove_default_presets( $data ) );

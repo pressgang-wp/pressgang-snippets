@@ -29,12 +29,12 @@ class MenuActiveClassesTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_menu_class_filter(): void {
+	public function test_registers_menu_class_filter(): void {
 		Filters\expectAdded( 'nav_menu_css_class' )
 			->once()
 			->with( \Mockery::type( 'array' ), 10, 2 );
 
-		new MenuActiveClasses( [] );
+		self::boot( new MenuActiveClasses( [] ) );
 	}
 
 	/**
@@ -45,7 +45,7 @@ class MenuActiveClassesTest extends TestCase {
 
 		$item = (object) [ 'url' => 'http://example.test/elsewhere/' ];
 
-		$classes = ( new MenuActiveClasses( [] ) )->add_active_classes( [ 'menu-item' ], $item );
+		$classes = ( self::boot( new MenuActiveClasses( [] ) ) )->add_active_classes( [ 'menu-item' ], $item );
 
 		self::assertSame( [ 'menu-item' ], $classes );
 	}
@@ -58,7 +58,7 @@ class MenuActiveClassesTest extends TestCase {
 
 		$item = (object) [ 'url' => URLHelper::get_current_url() ];
 
-		$classes = ( new MenuActiveClasses( [] ) )->add_active_classes( [ 'menu-item' ], $item );
+		$classes = ( self::boot( new MenuActiveClasses( [] ) ) )->add_active_classes( [ 'menu-item' ], $item );
 
 		self::assertSame( [ 'menu-item', 'active', 'current-menu-item' ], $classes );
 	}

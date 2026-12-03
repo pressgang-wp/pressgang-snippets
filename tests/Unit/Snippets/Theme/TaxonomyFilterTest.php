@@ -18,16 +18,16 @@ class TaxonomyFilterTest extends TestCase {
 		Filters\expectAdded( 'timber/twig' )->once();
 		Filters\expectAdded( 'timber/context' )->once();
 
-		new TaxonomyFilter( [] );
+		self::boot( new TaxonomyFilter( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_inputs_use_configured_taxonomies(): void {
-		$snippet = new TaxonomyFilter( [
+		$snippet = self::boot( new TaxonomyFilter( [
 			'taxonomies' => [ 'genre' ],
-		] );
+		] ) );
 
 		$inputs = $this->get_property( $snippet, 'inputs' );
 
@@ -40,9 +40,9 @@ class TaxonomyFilterTest extends TestCase {
 	 * @return void
 	 */
 	public function test_add_filter_inputs_to_context(): void {
-		$snippet = new TaxonomyFilter( [
+		$snippet = self::boot( new TaxonomyFilter( [
 			'taxonomies' => [ 'genre' ],
-		] );
+		] ) );
 
 		$this->set_property( $snippet, 'inputs', [ 'genre' => [ 'noir' ] ] );
 
@@ -55,7 +55,7 @@ class TaxonomyFilterTest extends TestCase {
 	 * @return void
 	 */
 	public function test_add_taxonomy_lookups_to_twig_adds_function(): void {
-		$snippet = new TaxonomyFilter( [] );
+		$snippet = self::boot( new TaxonomyFilter( [] ) );
 
 		$twig = \Mockery::mock( \Twig\Environment::class );
 		$twig->shouldReceive( 'addFunction' )
@@ -73,7 +73,7 @@ class TaxonomyFilterTest extends TestCase {
 	 * @return void
 	 */
 	public function test_taxonomy_lookup_returns_cached_terms(): void {
-		$snippet = new TaxonomyFilter( [] );
+		$snippet = self::boot( new TaxonomyFilter( [] ) );
 
 		$this->set_property( $snippet, 'taxonomies', [ 'category' ] );
 		$this->set_property( $snippet, 'terms', [ 'category' => [ 'term-a', 'term-b' ] ] );
@@ -85,7 +85,7 @@ class TaxonomyFilterTest extends TestCase {
 	 * @return void
 	 */
 	public function test_taxonomy_lookup_returns_null_for_unknown_taxonomy(): void {
-		$snippet = new TaxonomyFilter( [] );
+		$snippet = self::boot( new TaxonomyFilter( [] ) );
 
 		$this->set_property( $snippet, 'taxonomies', [] );
 

@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 use Timber\URLHelper;
 
@@ -18,9 +19,7 @@ class MenuActiveClasses implements SnippetInterface {
 	/**
 	 * @param array $args
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'nav_menu_css_class', [ $this, 'add_active_classes' ], 10, 2 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds active classes when the menu item URL matches the current URL.
@@ -30,6 +29,7 @@ class MenuActiveClasses implements SnippetInterface {
 	 *
 	 * @return array
 	 */
+	#[Filter( 'nav_menu_css_class' )]
 	public function add_active_classes( $classes, $item ): array {
 
 		if ( $item->url === URLHelper::get_current_url() ) {

@@ -14,15 +14,15 @@ use PressGang\Tests\Snippets\Unit\TestCase;
  */
 class DecrawlAddToCartLinksTest extends TestCase {
 
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Filters\expectAdded( 'woocommerce_product_add_to_cart_url' )
 			->once()
 			->with( Mockery::type( 'array' ), 20, 2 );
 		Actions\expectAdded( 'wp_loaded' )
 			->once()
-			->with( Mockery::type( 'array' ), 1 );
+			->with( Mockery::type( 'array' ), 1, 0 );
 
-		new DecrawlAddToCartLinks( [] );
+		self::boot( new DecrawlAddToCartLinks( [] ) );
 	}
 
 	public function test_filter_replaces_ajax_add_to_cart_url_with_product_permalink(): void {
@@ -32,7 +32,7 @@ class DecrawlAddToCartLinksTest extends TestCase {
 		$product->shouldReceive( 'supports' )->with( 'ajax_add_to_cart' )->once()->andReturn( true );
 		$product->shouldReceive( 'get_permalink' )->once()->andReturn( 'https://example.com/product/tool/' );
 
-		$snippet = new DecrawlAddToCartLinks( [] );
+		$snippet = self::boot( new DecrawlAddToCartLinks( [] ) );
 
 		$this->assertSame(
 			'https://example.com/product/tool/',
@@ -47,7 +47,7 @@ class DecrawlAddToCartLinksTest extends TestCase {
 		$product->shouldReceive( 'supports' )->with( 'ajax_add_to_cart' )->once()->andReturn( false );
 		$product->shouldReceive( 'get_permalink' )->never();
 
-		$snippet = new DecrawlAddToCartLinks( [] );
+		$snippet = self::boot( new DecrawlAddToCartLinks( [] ) );
 
 		$this->assertSame(
 			'https://example.com/product/options/',
@@ -64,7 +64,7 @@ class DecrawlAddToCartLinksTest extends TestCase {
 		$product = Mockery::mock( \WC_Product::class );
 		$product->shouldReceive( 'supports' )->never();
 
-		$snippet = new DecrawlAddToCartLinks( [] );
+		$snippet = self::boot( new DecrawlAddToCartLinks( [] ) );
 
 		$this->assertSame(
 			'https://example.com/cart/?add-to-cart=123',
@@ -83,7 +83,7 @@ class DecrawlAddToCartLinksTest extends TestCase {
 		Functions\when( 'wp_unslash' )->alias( static fn( mixed $value ): mixed => $value );
 		Functions\expect( 'wc_get_product' )->once()->with( 40330 )->andReturn( $product );
 
-		$snippet = new DecrawlAddToCartLinks( [] );
+		$snippet = self::boot( new DecrawlAddToCartLinks( [] ) );
 
 		$this->assertSame( 'https://example.com/product/tool/', $snippet->get_get_add_to_cart_redirect_url() );
 	}
@@ -99,7 +99,7 @@ class DecrawlAddToCartLinksTest extends TestCase {
 		Functions\when( 'wp_unslash' )->alias( static fn( mixed $value ): mixed => $value );
 		Functions\expect( 'wc_get_product' )->once()->with( 40330 )->andReturn( $product );
 
-		$snippet = new DecrawlAddToCartLinks( [] );
+		$snippet = self::boot( new DecrawlAddToCartLinks( [] ) );
 
 		$this->assertSame( 'https://example.com/product/tool/', $snippet->get_get_add_to_cart_redirect_url() );
 	}
@@ -109,7 +109,7 @@ class DecrawlAddToCartLinksTest extends TestCase {
 		$_SERVER['REQUEST_METHOD'] = 'POST';
 		$_GET['add-to-cart']       = '40330';
 
-		$snippet = new DecrawlAddToCartLinks( [] );
+		$snippet = self::boot( new DecrawlAddToCartLinks( [] ) );
 
 		$this->assertNull( $snippet->get_get_add_to_cart_redirect_url() );
 	}
@@ -120,7 +120,7 @@ class DecrawlAddToCartLinksTest extends TestCase {
 		$_SERVER['REQUEST_METHOD'] = 'GET';
 		$_GET['add-to-cart']       = '40330';
 
-		$snippet = new DecrawlAddToCartLinks( [] );
+		$snippet = self::boot( new DecrawlAddToCartLinks( [] ) );
 
 		$this->assertNull( $snippet->get_get_add_to_cart_redirect_url() );
 	}

@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,14 +17,9 @@ use PressGang\Snippets\SnippetInterface;
 class AdminLogo implements SnippetInterface {
 
 	/**
-	 * Hooks into login_enqueue_scripts to inject the custom logo CSS on the
-	 * WordPress login page.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'login_enqueue_scripts', [ $this, 'add_login_logo' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Outputs an inline <style> block replacing the default WordPress login
@@ -31,6 +27,7 @@ class AdminLogo implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'login_enqueue_scripts' )]
 	public function add_login_logo(): void {
 		$logo = \get_theme_mod( 'logo' ) ?: \get_theme_mod( 'logo_svg_url' );
 

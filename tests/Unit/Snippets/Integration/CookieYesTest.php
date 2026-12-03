@@ -15,18 +15,18 @@ class CookieYesTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Actions\expectAdded( 'customize_register' )->once();
 		Actions\expectAdded( 'wp_enqueue_scripts' )->once();
 
-		new CookieYes( [] );
+		self::boot( new CookieYes( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_enqueue_script_when_id_set(): void {
-		$snippet = new CookieYes( [] );
+		$snippet = self::boot( new CookieYes( [] ) );
 
 		Functions\expect( 'get_theme_mod' )
 			->once()
@@ -54,7 +54,7 @@ class CookieYesTest extends TestCase {
 	 * @return void
 	 */
 	public function test_skips_enqueue_when_id_empty(): void {
-		$snippet = new CookieYes( [] );
+		$snippet = self::boot( new CookieYes( [] ) );
 
 		Functions\expect( 'get_theme_mod' )
 			->once()

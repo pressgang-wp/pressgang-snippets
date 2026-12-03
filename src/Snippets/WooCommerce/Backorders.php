@@ -3,6 +3,8 @@
 
 namespace PressGang\Snippets\WooCommerce;
 
+use PressGang\Attributes\Action;
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,24 +18,9 @@ use PressGang\Snippets\SnippetInterface;
 class Backorders implements SnippetInterface {
 
 	/**
-	 * Registers product editor fields and availability-text filters.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		// Display and save custom field in WooCommerce
-		\add_action( 'woocommerce_product_options_stock_status', [ $this, 'woocommerce_product_custom_fields', ], 10 );
-		\add_action( 'woocommerce_process_product_meta', [ $this, 'woocommerce_product_custom_fields_save' ] );
-
-		// Message display
-		\add_filter( 'woocommerce_out_of_stock_message', [ $this, 'out_of_stock_message' ] );
-		\add_filter( 'woocommerce_get_availability_text', [ $this, 'availability_backorder_text' ], 10, 2 );
-		\add_filter( 'woocommerce_composited_product_availability', [ $this, 'availability_backorder_text' ], 10, 2 );
-		\add_filter( 'woocommerce_composited_product_availability_text', [
-			$this,
-			'availability_backorder_text',
-		], 10, 2 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Modifies the out-of-stock message to include the backorder date.
@@ -42,6 +29,7 @@ class Backorders implements SnippetInterface {
 	 *
 	 * @return string The modified out-of-stock text including the expected backorder date if available.
 	 */
+	#[Filter( 'woocommerce_out_of_stock_message' )]
 	public function out_of_stock_message( string $text ): string {
 		$product = $this->get_global_product();
 		if ( ! $product ) {
@@ -66,6 +54,9 @@ class Backorders implements SnippetInterface {
 	 *
 	 * @return string The modified availability text.
 	 */
+	#[Filter( 'woocommerce_get_availability_text' )]
+	#[Filter( 'woocommerce_composited_product_availability' )]
+	#[Filter( 'woocommerce_composited_product_availability_text' )]
 	public function availability_backorder_text( string $availability, mixed $instance ): string {
 		$product = $this->resolve_product_instance( $instance );
 		if ( ! $product ) {
@@ -94,6 +85,7 @@ class Backorders implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'woocommerce_product_options_stock_status' )]
 	public function woocommerce_product_custom_fields(): void {
 		echo '<div class="product_custom_field form-field backorder-date hide_if_variable hide_if_external hide_if_grouped">';
 		\woocommerce_wp_text_input( [
@@ -112,6 +104,7 @@ class Backorders implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'woocommerce_process_product_meta' )]
 	public function woocommerce_product_custom_fields_save( int $post_id ): void {
 		if ( ! array_key_exists( 'backorder_date', $_POST ) ) {
 			return;

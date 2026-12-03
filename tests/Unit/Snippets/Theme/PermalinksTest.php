@@ -6,13 +6,13 @@ use PressGang\Snippets\Theme\Permalinks;
 use PressGang\Tests\Snippets\Unit\TestCase;
 
 class PermalinksTest extends TestCase {
-    public function test_constructor_registers_hook(): void {
+    public function test_registers_hook(): void {
         Actions\expectAdded('generate_rewrite_rules')->once();
-        new Permalinks([]);
+        self::boot( new Permalinks([]) );
     }
 
     public function test_add_rewrites_adds_rules_for_enabled_folders(): void {
-        $snippet = new Permalinks([]);
+        $snippet = self::boot( new Permalinks([]) );
 
         Functions\expect('get_stylesheet_directory')
             ->once()
@@ -31,7 +31,7 @@ class PermalinksTest extends TestCase {
     }
 
     public function test_add_rewrites_respects_custom_config(): void {
-        $snippet = new Permalinks(['css' => false, 'plugins' => true]);
+        $snippet = self::boot( new Permalinks(['css' => false, 'plugins' => true]) );
 
         Functions\expect('get_stylesheet_directory')
             ->once()

@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Google;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,15 +17,9 @@ use PressGang\Snippets\SnippetInterface;
 class Webmaster implements SnippetInterface {
 
 	/**
-	 * Registers the Customizer control for the verification code and hooks
-	 * the meta tag output into wp_head.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'customize_register', [ $this, 'add_to_customizer' ] );
-		\add_action( 'wp_head', [ $this, 'add_meta_tag' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds a text field for the Google Webmaster verification code to the
@@ -34,6 +29,7 @@ class Webmaster implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'customize_register' )]
 	public function add_to_customizer( \WP_Customize_Manager $wp_customize ): void {
 		$this->ensure_google_section_exists( $wp_customize );
 		$this->add_verification_code_setting( $wp_customize );
@@ -46,6 +42,7 @@ class Webmaster implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function add_meta_tag(): void {
 		$verification_code = $this->get_verification_code();
 		if ( ! $verification_code ) {

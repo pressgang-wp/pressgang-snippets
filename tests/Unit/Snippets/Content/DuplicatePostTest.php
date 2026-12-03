@@ -16,20 +16,20 @@ class DuplicatePostTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Filters\expectAdded( 'post_row_actions' )->once();
 		Filters\expectAdded( 'page_row_actions' )->once();
 		Actions\expectAdded( 'admin_action_duplicate_post_as_draft' )->once();
 		Actions\expectAdded( 'admin_notices' )->once();
 
-		new DuplicatePost( [] );
+		self::boot( new DuplicatePost( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_duplicate_post_link_returns_unmodified_when_user_lacks_capability(): void {
-		$snippet = new DuplicatePost( [] );
+		$snippet = self::boot( new DuplicatePost( [] ) );
 
 		Functions\expect( 'current_user_can' )
 			->once()
@@ -50,7 +50,7 @@ class DuplicatePostTest extends TestCase {
 	 * @return void
 	 */
 	public function test_duplicate_post_link_adds_duplicate_action_when_user_has_capability(): void {
-		$snippet = new DuplicatePost( [] );
+		$snippet = self::boot( new DuplicatePost( [] ) );
 
 		Functions\expect( 'current_user_can' )
 			->once()

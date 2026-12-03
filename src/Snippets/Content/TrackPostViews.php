@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Content;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,15 +17,11 @@ class TrackPostViews implements SnippetInterface {
 	public const COUNT_KEY = 'pressgang_post_views_count';
 
 	/**
-	 * Registers hooks for tracking post views and enriching posts with view counts.
+	 * Removes adjacent-post link prefetching so view counts stay accurate.
 	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
 	public function __construct( array $args ) {
-		\add_action( 'wp_head', [ $this, 'track_post_views' ] );
-		\add_action( 'wp_head', [ $this, 'cache_breaker' ] );
-		\add_action( 'the_post', [ $this, 'add_views_to_post' ] );
-
 		// To keep the count accurate, remove adjacent link prefetching.
 		\remove_action( 'wp_head', 'adjacent_posts_rel_link_wp_head', 10 );
 	}
@@ -36,6 +33,7 @@ class TrackPostViews implements SnippetInterface {
 	 *
 	 * @return \WP_Post
 	 */
+	#[Action( 'the_post' )]
 	public function add_views_to_post( \WP_Post $post ): \WP_Post {
 		$post->views = $this->get_post_views( $post->ID );
 
@@ -79,6 +77,7 @@ class TrackPostViews implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function track_post_views( int $post_id = 0 ): void {
 		if ( ! \is_single() ) {
 			return;
@@ -122,6 +121,7 @@ class TrackPostViews implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_head' )]
 	public function cache_breaker(): void {
 		if ( ! \is_single() ) {
 			return;

@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Acf;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -15,17 +16,13 @@ use PressGang\Snippets\SnippetInterface;
 class Avatar implements SnippetInterface {
 
 	/**
-	 * Disables default avatars, registers the ACF field group, and hooks avatar
-	 * filters.
+	 * Disables default avatars and registers the ACF field group.
 	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
 	public function __construct( array $args ) {
 		$this->disable_default_avatars();
 		$this->add_acf_field_group();
-
-		\add_filter( 'get_avatar_data', [ $this, 'get_avatar_data' ], 10, 2 );
-		\add_filter( 'get_avatar_url', [ $this, 'get_avatar_url' ], 10, 3 );
 	}
 
 	/**
@@ -104,6 +101,7 @@ class Avatar implements SnippetInterface {
 	 *
 	 * @return array<string, mixed> Updated avatar data.
 	 */
+	#[Filter( 'get_avatar_data' )]
 	public function get_avatar_data( array $args, mixed $id_or_email ): array {
 		$avatar = $this->get_avatar( $id_or_email );
 		if ( $avatar ) {
@@ -122,6 +120,7 @@ class Avatar implements SnippetInterface {
 	 *
 	 * @return string Updated avatar URL.
 	 */
+	#[Filter( 'get_avatar_url' )]
 	public function get_avatar_url( string $url, mixed $id_or_email, array $args ): string {
 		$avatar = $this->get_avatar( $id_or_email );
 		if ( $avatar ) {

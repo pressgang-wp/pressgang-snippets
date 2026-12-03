@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\WooCommerce;
 
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,13 +17,9 @@ use PressGang\Snippets\SnippetInterface;
 class RemoveUncategorized implements SnippetInterface {
 
 	/**
-	 * Hooks into the woocommerce_product_subcategories_args filter.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'woocommerce_product_subcategories_args', [ $this, 'remove_uncategorized_category' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Adds the default product category ID to the 'exclude' key so
@@ -32,6 +29,7 @@ class RemoveUncategorized implements SnippetInterface {
 	 *
 	 * @return array<string, mixed> The modified arguments.
 	 */
+	#[Filter( 'woocommerce_product_subcategories_args' )]
 	public function remove_uncategorized_category( array $args ): array {
 		$args['exclude'] = \get_option( 'default_product_cat' );
 

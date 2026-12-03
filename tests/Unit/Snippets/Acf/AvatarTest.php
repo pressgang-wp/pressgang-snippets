@@ -16,7 +16,7 @@ class AvatarTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Actions\expectAdded( 'customize_register' )->never();
 		Filters\expectAdded( 'get_avatar_data' )->once();
 		Filters\expectAdded( 'get_avatar_url' )->once();
@@ -25,7 +25,7 @@ class AvatarTest extends TestCase {
 			->once()
 			->with( 'show_avatars', 0 );
 
-		new Avatar( [] );
+		self::boot( new Avatar( [] ) );
 	}
 
 	/**
@@ -36,7 +36,7 @@ class AvatarTest extends TestCase {
 			->once()
 			->with( 'show_avatars', 0 );
 
-		$snippet = new Avatar( [] );
+		$snippet = self::boot( new Avatar( [] ) );
 
 		$user = (object) [ 'ID' => 123 ];
 
@@ -63,7 +63,7 @@ class AvatarTest extends TestCase {
 			->once()
 			->with( 'show_avatars', 0 );
 
-		$snippet = new Avatar( [] );
+		$snippet = self::boot( new Avatar( [] ) );
 
 		Functions\expect( 'get_user_by' )
 			->once()

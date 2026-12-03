@@ -3,6 +3,7 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -24,7 +25,7 @@ class ImageSizes implements SnippetInterface {
 	private array $args;
 
 	/**
-	 * Stores the image size configuration and hooks into 'init' to apply it.
+	 * Stores the image size configuration.
 	 *
 	 * @param array<string, array{width: int, height: int, crop?: bool}|false> $args
 	 *     Associative array of image size definitions. Each key is a size name
@@ -34,7 +35,6 @@ class ImageSizes implements SnippetInterface {
 	 */
 	public function __construct( array $args ) {
 		$this->args = $args;
-		\add_action( 'init', [ $this, 'setup_image_sizes' ] );
 	}
 
 	/**
@@ -43,6 +43,7 @@ class ImageSizes implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'init' )]
 	public function setup_image_sizes(): void {
 		foreach ( $this->args as $size => $settings ) {
 			if ( $settings === false ) {

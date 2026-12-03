@@ -15,18 +15,18 @@ class RequireFeaturedImageTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Actions\expectAdded( 'save_post' )->once();
 		Actions\expectAdded( 'admin_notices' )->once();
 
-		new RequireFeaturedImage( [] );
+		self::boot( new RequireFeaturedImage( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_check_featured_image_skips_for_other_post_types(): void {
-		$snippet = new RequireFeaturedImage( [ 'post_types' => [ 'page' ] ] );
+		$snippet = self::boot( new RequireFeaturedImage( [ 'post_types' => [ 'page' ] ] ) );
 
 		Functions\expect( 'wp_is_post_autosave' )
 			->once()
@@ -48,7 +48,7 @@ class RequireFeaturedImageTest extends TestCase {
 	 * @return void
 	 */
 	public function test_check_featured_image_sets_draft_when_missing(): void {
-		$snippet = new RequireFeaturedImage( [] );
+		$snippet = self::boot( new RequireFeaturedImage( [] ) );
 
 		Functions\expect( 'wp_is_post_autosave' )
 			->once()

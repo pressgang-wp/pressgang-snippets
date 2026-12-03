@@ -2,6 +2,7 @@
 
 namespace PressGang\Snippets\Content;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -14,19 +15,16 @@ use PressGang\Snippets\SnippetInterface;
 class AdminAuthorFilter implements SnippetInterface {
 
 	/**
-	 * Hooks the author filter into the admin list table controls.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'restrict_manage_posts', [ $this, 'filter_by_the_author' ] );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Outputs a dropdown of authors in the admin list table filters.
 	 *
 	 * @return void
 	 */
+	#[Action( 'restrict_manage_posts' )]
 	public function filter_by_the_author(): void {
 		$params = [
 			'name'            => 'author',

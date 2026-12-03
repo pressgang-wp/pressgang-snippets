@@ -15,18 +15,18 @@ class PinterestTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Actions\expectAdded( 'customize_register' )->once();
 		Actions\expectAdded( 'wp_head' )->once();
 
-		new Pinterest( [] );
+		self::boot( new Pinterest( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_add_meta_tag_outputs_when_id_set(): void {
-		$snippet = new Pinterest( [] );
+		$snippet = self::boot( new Pinterest( [] ) );
 
 		Functions\expect( 'get_theme_mod' )
 			->once()
@@ -49,7 +49,7 @@ class PinterestTest extends TestCase {
 	 * @return void
 	 */
 	public function test_add_meta_tag_outputs_nothing_when_empty(): void {
-		$snippet = new Pinterest( [] );
+		$snippet = self::boot( new Pinterest( [] ) );
 
 		Functions\expect( 'get_theme_mod' )
 			->once()

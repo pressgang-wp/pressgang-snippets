@@ -15,18 +15,18 @@ class BingWebmasterTest extends TestCase {
 	/**
 	 * @return void
 	 */
-	public function test_constructor_registers_hooks(): void {
+	public function test_registers_hooks(): void {
 		Actions\expectAdded( 'customize_register' )->once();
 		Actions\expectAdded( 'wp_head' )->once();
 
-		new BingWebmaster( [] );
+		self::boot( new BingWebmaster( [] ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_add_meta_tag_outputs_when_code_set(): void {
-		$snippet = new BingWebmaster( [] );
+		$snippet = self::boot( new BingWebmaster( [] ) );
 
 		Functions\expect( 'get_theme_mod' )
 			->with( 'bing_verification_code' )
@@ -45,7 +45,7 @@ class BingWebmasterTest extends TestCase {
 	 * @return void
 	 */
 	public function test_add_meta_tag_outputs_nothing_when_empty(): void {
-		$snippet = new BingWebmaster( [] );
+		$snippet = self::boot( new BingWebmaster( [] ) );
 
 		Functions\expect( 'get_theme_mod' )
 			->with( 'bing_verification_code' )

@@ -2,6 +2,8 @@
 
 namespace PressGang\Snippets\WooCommerce\Cart;
 
+use PressGang\Attributes\Action;
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -19,10 +21,7 @@ class DecrawlAddToCartLinks implements SnippetInterface {
 	/**
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_filter( 'woocommerce_product_add_to_cart_url', [ $this, 'filter_product_add_to_cart_url' ], 20, 2 );
-		\add_action( 'wp_loaded', [ $this, 'redirect_get_add_to_cart_requests' ], 1 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Replaces crawlable loop add-to-cart URLs with product-page fallbacks.
@@ -37,6 +36,7 @@ class DecrawlAddToCartLinks implements SnippetInterface {
 	 *
 	 * @return string
 	 */
+	#[Filter( 'woocommerce_product_add_to_cart_url', priority: 20 )]
 	public function filter_product_add_to_cart_url( string $url, \WC_Product $product ): string {
 		if ( $this->is_admin_or_ajax() || $this->is_cart_surface() || ! $product->supports( 'ajax_add_to_cart' ) ) {
 			return $url;
@@ -56,6 +56,7 @@ class DecrawlAddToCartLinks implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'wp_loaded', priority: 1 )]
 	public function redirect_get_add_to_cart_requests(): void {
 		$redirect_url = $this->get_get_add_to_cart_redirect_url();
 

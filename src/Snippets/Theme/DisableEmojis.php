@@ -3,6 +3,8 @@
 
 namespace PressGang\Snippets\Theme;
 
+use PressGang\Attributes\Action;
+use PressGang\Attributes\Filter;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -16,16 +18,9 @@ use PressGang\Snippets\SnippetInterface;
 class DisableEmojis implements SnippetInterface {
 
 	/**
-	 * Registers actions and filters to strip emoji scripts, styles, TinyMCE
-	 * plugin, and DNS prefetch from all pages.
-	 *
 	 * @param array<string, mixed> $args Unused; required by SnippetInterface.
 	 */
-	public function __construct( array $args ) {
-		\add_action( 'init', [ $this, 'disable_emojis' ] );
-		\add_filter( 'tiny_mce_plugins', [ $this, 'disable_emojis_tinymce' ] );
-		\add_filter( 'wp_resource_hints', [ $this, 'disable_emojis_remove_dns_prefetch' ], 10, 2 );
-	}
+	public function __construct( array $args ) {}
 
 	/**
 	 * Removes the emoji detection script, print styles, content-feed filter,
@@ -33,6 +28,7 @@ class DisableEmojis implements SnippetInterface {
 	 *
 	 * @return void
 	 */
+	#[Action( 'init' )]
 	public function disable_emojis(): void {
 		\remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 		\remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
@@ -50,6 +46,7 @@ class DisableEmojis implements SnippetInterface {
 	 *
 	 * @return array<int, string> Modified list with wpemoji removed.
 	 */
+	#[Filter( 'tiny_mce_plugins' )]
 	public function disable_emojis_tinymce( $plugins ): array {
 		return is_array( $plugins ) ? array_diff( $plugins, [ 'wpemoji' ] ) : [];
 	}
@@ -64,6 +61,7 @@ class DisableEmojis implements SnippetInterface {
 	 *
 	 * @return array<int, string> The filtered URL list with the emoji CDN removed.
 	 */
+	#[Filter( 'wp_resource_hints' )]
 	public function disable_emojis_remove_dns_prefetch( array $urls, string $relation_type ): array {
 		if ( $relation_type === 'dns-prefetch' ) {
 			$emoji_svg_url = \apply_filters( 'emoji_svg_url', 'https://s.w.org/images/core/emoji/2/svg/' );
