@@ -6,15 +6,10 @@
  * Loads the Composer autoloader and defines constants that snippet classes
  * expect at runtime (normally set by WordPress / the parent theme).
  *
- * The SnippetInterface stub is loaded before the Composer autoloader maps
- * PressGang\Snippets\, so the interface is available without pulling in the
- * entire parent theme package.
+ * SnippetInterface and the hook registrar come from the PressGang parent theme,
+ * installed as a dev dependency.
  */
 
-// Load the SnippetInterface stub before the Composer autoloader, so snippet
-// classes can resolve `use PressGang\Snippets\SnippetInterface` without the
-// parent theme installed.
-require_once __DIR__ . '/stubs/SnippetInterface.php';
 require_once __DIR__ . '/stubs/WooCommerce.php';
 require_once __DIR__ . '/stubs/WP_Theme_JSON_Data.php';
 require_once __DIR__ . '/stubs/WP_Query.php';
