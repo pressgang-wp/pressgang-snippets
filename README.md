@@ -186,6 +186,7 @@ The real power of the snippet pattern is that **your own code follows the same c
 // src/Snippets/StaffDirectory.php
 namespace MyTheme\Snippets;
 
+use PressGang\Attributes\Action;
 use PressGang\Snippets\SnippetInterface;
 
 /**
@@ -194,11 +195,13 @@ use PressGang\Snippets\SnippetInterface;
  */
 class StaffDirectory implements SnippetInterface {
 
+    private string $slug;
+
     public function __construct(array $args) {
         $this->slug = $args['slug'] ?? 'staff';
-        \add_action('init', [$this, 'register']);
     }
 
+    #[Action('init')]
     public function register(): void {
         \register_post_type('staff', [
             'label'       => \__('Staff', THEMENAME),
@@ -232,10 +235,12 @@ Every custom feature you build this way is:
 1. PressGang reads `config/snippets.php` during boot
 2. Each class name is resolved (child theme namespace first, then `PressGang\Snippets\`)
 3. The class is instantiated with `new $class($args)`
-4. The constructor registers WordPress hooks — `add_action`, `add_filter`, etc.
+4. PressGang registers the methods marked `#[Action]` / `#[Filter]`; a constructor can still call `add_action` / `add_filter` itself for hook names built at runtime
 5. WordPress fires those hooks at the appropriate time during the request lifecycle
 
-Snippets never need a second method call to "activate". Construction **is** activation.
+Snippets never need a second method call to "activate": listing one in config is enough.
+
+Hook attributes need PressGang 2.1 or later. This package declares a Composer conflict with older tagged versions; a site that tracks `dev-master` should update the framework and this package together.
 
 ## 🧪 Testing
 
@@ -260,7 +265,6 @@ Tests live in `tests/Unit/` and mirror the `src/Snippets/` directory structure:
 tests/
 ├── bootstrap.php
 ├── stubs/
-│   └── SnippetInterface.php
 └── Unit/
     ├── TestCase.php
     └── Snippets/

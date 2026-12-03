@@ -10,5 +10,11 @@ enabled per theme in `config/snippets.php` (class => constructor args).
 - Before writing a theme snippet, check the library
   (`vendor/pressgang-wp/pressgang-snippets/src/Snippets/`) for a 1:1
   equivalent and prefer it.
-- Custom theme snippets implement `PressGang\Snippets\SnippetInterface`,
-  register all hooks in the constructor, and do one thing.
+- Custom theme snippets implement `PressGang\Snippets\SnippetInterface` and do
+  one thing. Declare hooks on public methods with `#[Action( 'init' )]` /
+  `#[Filter( 'query_vars', priority: 20 )]` (`PressGang\Attributes\*`); the
+  framework registers them when it builds the snippet. Call `add_action()` /
+  `add_filter()` in the constructor only for hook names built at runtime or
+  registrations that depend on a condition.
+- The library's own snippets use these attributes, so it needs PressGang 2.1
+  or later: update the framework and this package together.
