@@ -163,6 +163,7 @@ return [
 |---|---|
 | `Acf\\ColorPickerThemeSync` | Sync theme.json colour palette to ACF colour picker |
 | `Acf\\GoogleMaps` | Google Maps API key for ACF map fields |
+| `Acf\\MetaBoxPriority` | Set the edit-screen metabox priority of chosen field groups, e.g. `high` to top the sidebar |
 | `Acf\\WysiwygMin` | Minimal toolbar for ACF WYSIWYG fields |
 
 ### 🛒 WooCommerce
